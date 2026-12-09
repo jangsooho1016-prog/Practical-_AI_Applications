@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6ead8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<title>AI 공감 다이어리</title>
+<!-- Web fonts are optional: offline, the system Korean fonts in the stacks below are used. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap">
+<style>
+  :root {
+    --paper: #fffaf1;
+    --paper-2: #fdf3e3;
+    --bg: #f6ead8;
+    --peach: #f7d6bf;
+    --peach-soft: #fbe7d8;
+    --line: #ecdcc4;
+    --border: #e6d3b8;
+    --text: #4a3426;          /* warm dark brown, ~11:1 on paper */
+    --text-soft: #6e5443;     /* ~6.5:1 on paper */
+    --accent: #b5562f;        /* terracotta, ~4.9:1 on paper */
+    --accent-dark: #93431f;
+    --accent-soft: #f4c9ad;
+    --heart: #d9694a;
+    --heart-off: #ead8c6;
+    --error-bg: #fdecea;
+    --error-text: #8e2a1c;
+    --ok-text: #3f6b3a;
+    --radius: 18px;
+    --shadow: 0 2px 4px rgba(110, 75, 45, .06), 0 10px 28px rgba(110, 75, 45, .10);
+    --font-body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    --font-hand: "Nanum Pen Script", "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", cursive;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(255, 255, 255, .55) 0, transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(247, 214, 191, .45) 0, transparent 45%),
+      radial-gradient(rgba(150, 110, 70, .05) 1px, transparent 1px);
+    background-size: auto, auto, 6px 6px;
+    background-attachment: fixed;
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 1rem; top: -3rem; z-index: 10;
+    background: var(--text); color: #fff; padding: .5rem .9rem; border-radius: 10px;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 1rem; }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 1.1rem 3rem;
+  }
+
+  /* ---------- Header ---------- */
+  .app-header { text-align: center; margin-bottom: 1.6rem; }
+  .app-date {
+    display: inline-block;
+    font-size: .92rem;
+    color: var(--text-soft);
+    background: var(--paper);
+    border: 1px dashed var(--border);
+    padding: .2rem .9rem;
+    border-radius: 999px;
+    margin: 0 0 .6rem;
+  }
+  .app-title {
+    font-family: var(--font-hand);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 8vw, 3.2rem);
+    line-height: 1.1;
+    margin: 0;
+    color: var(--text);
+  }
+  .app-title .leaf { display: inline-block; transform: translateY(-.1em); }
+  .app-sub { margin: .4rem 0 0; color: var(--text-soft); font-size: .98rem; }
+
+  /* ---------- Cards ---------- */
+  .card {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.4rem 1.4rem 1.3rem;
+    margin-bottom: 1.3rem;
+  }
+  .card-title {
+    font-family: var(--font-hand);
+    font-weight: 400;
+    font-size: 1.9rem;
+    line-height: 1.2;
+    margin: 0 0 .6rem;
+  }
+  .muted { color: var(--text-soft); font-size: .9rem; }
+
+  /* Notebook paper: ruled lines + margin line */
+  .paper {
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(90deg, transparent 2.3rem, rgba(217, 105, 74, .25) 2.3rem, rgba(217, 105, 74, .25) calc(2.3rem + 1px), transparent calc(2.3rem + 1px)),
+      repeating-linear-gradient(to bottom, transparent 0, transparent calc(2rem - 1px), var(--line) calc(2rem - 1px), var(--line) 2rem);
+    background-position: 0 0, 0 .45rem;
+  }
+  .card.write { padding-left: 3rem; }
+  .card.write::before {
+    /* binder holes */
+    content: "";
+    position: absolute; left: .9rem; top: 1.4rem; bottom: 1.4rem; width: 10px;
+    background: radial-gradient(circle, var(--bg) 4px, rgba(0,0,0,0) 5px) 0 0 / 10px 2.2rem repeat-y;
+    opacity: .9;
+  }
+
+  /* ---------- Buttons ---------- */
+  button { font: inherit; color: inherit; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 44px;
+    padding: .6rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color .2s, box-shadow .2s, transform .1s, color .2s;
+  }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { cursor: not-allowed; opacity: .75; }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    box-shadow: 0 4px 12px rgba(181, 86, 47, .28);
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-dark); }
+  .btn-soft {
+    background: var(--peach-soft); color: var(--text); border-color: var(--accent-soft);
+  }
+  .btn-soft:hover:not(:disabled) { background: var(--peach); }
+  .btn-ghost {
+    background: transparent; color: var(--text-soft); border-color: var(--border);
+    min-height: 36px; padding: .35rem .9rem; font-size: .9rem;
+  }
+  .btn-ghost:hover:not(:disabled) { background: var(--paper-2); color: var(--text); }
+  .btn-danger-ghost { color: var(--error-text); }
+  .btn-danger-ghost:hover:not(:disabled) { background: var(--error-bg); color: var(--error-text); }
+  .link-btn {
+    background: none; border: 0; padding: .2rem .1rem; cursor: pointer;
+    color: var(--text-soft); text-decoration: underline; text-underline-offset: 3px;
+    font-size: .9rem;
+  }
+  .link-btn:hover { color: var(--accent-dark); }
+
+  .spinner {
+    width: 1.05em; height: 1.05em; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.45); border-top-color: #fff;
+    animation: spin .9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- Key panel ---------- */
+  .key-card { background: var(--paper-2); border-style: dashed; border-color: var(--accent-soft); }
+  .key-card p { margin: .4rem 0; }
+  .key-card ol { margin: .4rem 0 .8rem; padding-left: 1.3rem; }
+  .key-card li { margin: .2rem 0; }
+  .key-card code {
+    font-family: Consolas, "D2Coding", monospace; font-size: .88em;
+    background: var(--paper); border: 1px solid var(--border); border-radius: 6px; padding: .05rem .35rem;
+  }
+  .key-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .9rem 0 .4rem; }
+  .key-divider { display: flex; align-items: center; gap: .6rem; color: var(--text-soft); font-size: .88rem; margin: .8rem 0 .5rem; }
+  .key-divider::before, .key-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .key-paste { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .key-paste input {
+    flex: 1 1 220px; min-height: 44px;
+    font: inherit; color: var(--text);
+    padding: .55rem .9rem; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--paper);
+  }
+  .key-paste input:focus-visible { outline-offset: 0; }
+  .key-msg { min-height: 1.4em; margin: .5rem 0 0; font-size: .9rem; }
+  .key-msg.ok { color: var(--ok-text); }
+  .key-msg.err { color: var(--error-text); }
+
+  /* ---------- Write card ---------- */
+  .write label.prompt {
+    display: block;
+    font-family: var(--font-hand);
+    font-size: 1.85rem; line-height: 1.2;
+    margin-bottom: .4rem;
+  }
+  .write textarea {
+    display: block; width: 100%;
+    min-height: 6rem; resize: vertical;
+    font: inherit; font-size: 1.08rem; line-height: 2rem;
+    color: var(--text);
+    padding: 0 .2rem;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+  }
+  .write textarea::placeholder { color: #9c8572; }
+  .write textarea:focus-visible { outline: 2px dashed var(--accent); outline-offset: 4px; }
+  .write-meta {
+    display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap;
+    margin: .5rem 0 .9rem;
+  }
+  .kbd-hint kbd {
+    font-family: inherit; font-size: .8rem;
+    border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px;
+    background: var(--paper); padding: 0 .35rem;
+  }
+  .counter { font-variant-numeric: tabular-nums; }
+  .counter.near { color: var(--accent-dark); }
+  .write-actions { display: flex; justify-content: flex-end; }
+
+  /* Status / errors */
+  .status { min-height: 0; margin-top: .8rem; }
+  .status-box {
+    display: flex; align-items: flex-start; gap: .6rem; flex-wrap: wrap;
+    padding: .75rem .95rem; border-radius: 12px; font-size: .95rem;
+  }
+  .status-box.info { background: var(--peach-soft); color: var(--text); }
+  .status-box.error { background: var(--error-bg); color: var(--error-text); border: 1px solid #f3c6bf; }
+  .status-box .status-text { flex: 1 1 200px; margin: 0; }
+  .status-box .btn { min-height: 36px; padding: .3rem .9rem; font-size: .9rem; }
+
+  /* ---------- Result card ---------- */
+  .result {
+    text-align: center;
+    background: linear-gradient(180deg, var(--peach-soft) 0%, var(--paper) 55%);
+  }
+  .result .result-emoji {
+    font-size: 4.2rem; line-height: 1.1; margin: .2rem 0 .3rem;
+    display: inline-block;
+  }
+  .result .result-emotion {
+    font-family: var(--font-hand);
+    font-size: 2.3rem; line-height: 1.1; margin: 0;
+  }
+  .hearts { display: inline-flex; gap: .2rem; align-items: center; margin: .45rem 0 0; }
+  .heart { width: 1.15rem; height: 1.15rem; display: inline-block; }
+  .heart svg { width: 100%; height: 100%; display: block; }
+  .heart.on svg { fill: var(--heart); }
+  .heart.off svg { fill: var(--heart-off); }
+  .intensity-label { margin-left: .35rem; font-size: .88rem; color: var(--text-soft); }
+  .result .empathy {
+    margin: 1rem auto .4rem; max-width: 36rem;
+    text-align: left;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    font-size: 1.04rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+  .result .model { font-size: .78rem; color: var(--text-soft); margin: .4rem 0 0; word-break: break-all; }
+  .fade-in { animation: fadeUp .55s ease-out both; }
+  .pop { animation: pop .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  /* ---------- History ---------- */
+  .history-head {
+    display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap;
+    margin-bottom: .4rem;
+  }
+  .history-head .card-title { margin: 0; }
+  .history-tools { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .history-count { font-size: .9rem; color: var(--text-soft); margin: 0 0 .6rem; }
+
+  .day-group { margin-top: 1rem; }
+  .day-title {
+    display: flex; align-items: center; gap: .6rem;
+    font-size: .95rem; font-weight: 400; color: var(--text-soft);
+    margin: 0 0 .6rem;
+  }
+  .day-title::after { content: ""; flex: 1; border-top: 1px dashed var(--border); }
+  .entry-list { list-style: none; margin: 0; padding: 0; }
+  .entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: .2rem .8rem;
+    align-items: start;
+    padding: .85rem .9rem;
+    margin-bottom: .65rem;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .entry.new { animation: fadeUp .5s ease-out both; }
+  .entry-emoji { font-size: 1.9rem; line-height: 1.2; grid-row: span 2; }
+  .entry-top { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+  .entry-emotion { font-weight: 700; }
+  .entry-time { font-size: .82rem; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+  .entry .hearts { margin: 0; gap: .1rem; }
+  .entry .heart { width: .85rem; height: .85rem; }
+  .entry-text { grid-column: 2 / 4; margin: .1rem 0 0; white-space: pre-wrap; word-break: break-word; }
+  .entry-del { grid-column: 3; grid-row: 1; justify-self: end; }
+  .entry details { grid-column: 1 / 4; margin-top: .35rem; }
+  .entry summary {
+    cursor: pointer; font-size: .88rem; color: var(--accent-dark);
+    list-style: none; display: inline-flex; align-items: center; gap: .3rem;
+    padding: .15rem .2rem; border-radius: 6px;
+  }
+  .entry summary::-webkit-details-marker { display: none; }
+  .entry summary::before { content: "▸"; transition: transform .2s; display: inline-block; }
+  .entry details[open] summary::before { transform: rotate(90deg); }
+  .entry-empathy {
+    margin: .45rem 0 0; padding: .7rem .85rem;
+    background: var(--paper); border-left: 3px solid var(--accent-soft); border-radius: 8px;
+    font-size: .95rem; white-space: pre-wrap; word-break: break-word;
+  }
+
+  .empty {
+    text-align: center; padding: 1.6rem .5rem 1rem; color: var(--text-soft);
+  }
+  .empty .empty-emoji { font-size: 2.6rem; display: block; margin-bottom: .3rem; }
+  .empty p { margin: .2rem 0; }
+
+  /* ---------- Footer ---------- */
+  .app-footer { text-align: center; color: var(--text-soft); font-size: .85rem; margin-top: 1.6rem; }
+  .app-footer p { margin: .3rem 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 520px) {
+    .wrap { padding: 1.3rem .75rem 2.4rem; }
+    .card { padding: 1.1rem 1rem; border-radius: 16px; }
+    .card.write { padding-left: 2.4rem; }
+    .card.write::before { left: .6rem; }
+    .paper { background-image:
+      linear-gradient(90deg, transparent 1.8rem, rgba(217, 105, 74, .25) 1.8rem, rgba(217, 105, 74, .25) calc(1.8rem + 1px), transparent calc(1.8rem + 1px)),
+      repeating-linear-gradient(to bottom, transparent 0, transparent calc(2rem - 1px), var(--line) calc(2rem - 1px), var(--line) 2rem); }
+    .write-actions .btn { width: 100%; }
+    .result .result-emoji { font-size: 3.6rem; }
+    .entry { grid-template-columns: auto 1fr; }
+    .entry-emoji { grid-row: auto; }
+    .entry-text { grid-column: 1 / 3; }
+    .entry-del { grid-column: 1 / 3; grid-row: auto; justify-self: end; }
+    .entry details { grid-column: 1 / 3; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      scroll-behavior: auto !important;
+    }
+    .spinner { animation: none; border-top-color: rgba(255,255,255,.45); }
+  }
+
+  @media (forced-colors: active) {
+    .btn, .card, .entry { border: 1px solid CanvasText; }
+    .heart.on svg { fill: CanvasText; }
+    .heart.off svg { fill: GrayText; }
+  }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#diaryInput">일기 쓰기로 바로 가기</a>
+
+  <div class="wrap">
+    <header class="app-header">
+      <p class="app-date" id="todayDate"></p>
+      <h1 class="app-title"><span class="leaf" aria-hidden="true">🌿</span> AI 공감 다이어리</h1>
+      <p class="app-sub">오늘 하루를 한 줄로 남기면, AI가 마음을 읽고 다정하게 답해 드려요.</p>
+    </header>
+
+    <main>
+      <!-- API key setup (shown only when no key is available) -->
+      <section id="keySection" class="card key-card" aria-labelledby="keyTitle" hidden>
+        <h2 class="card-title" id="keyTitle">🔑 시작하기 전에, 열쇠가 필요해요</h2>
+        <p>AI와 대화하려면 OpenRouter API 키가 필요해요. 키는 이 브라우저에만 보관되고 다른 곳으로 보내지지 않아요(AI 요청 제외).</p>
+        <ol>
+          <li><strong>파일을 더블클릭해서 열었다면</strong> 브라우저가 <code>.env</code>를 자동으로 읽을 수 없어요. 아래 버튼으로 프로젝트 폴더의 <code>.env</code> 파일을 직접 골라 주세요.</li>
+          <li>또는 프로젝트 폴더에서 <code>python -m http.server</code>를 실행한 뒤 <code>http://localhost:8000</code>으로 열면 <code>.env</code>가 자동으로 읽혀요.</li>
+        </ol>
+        <div class="key-actions">
+          <input type="file" id="envFileInput" class="sr-only" accept=".env,text/plain,*/*" tabindex="-1" aria-hidden="true">
+          <button type="button" class="btn btn-primary" id="envPickBtn">📄 .env 파일 선택하기</button>
+          <span class="muted">파일 선택 창에서 숨김 파일이 안 보이면 ‘모든 파일’을 선택해 주세요.</span>
+        </div>
+        <div class="key-divider" aria-hidden="true">또는 키 직접 붙여넣기</div>
+        <form class="key-paste" id="keyForm" autocomplete="off">
+          <label for="keyInput" class="sr-only">OpenRouter API 키</label>
+          <input type="password" id="keyInput" placeholder="sk-or-v1-..." autocomplete="off" spellcheck="false">
+          <button type="submit" class="btn btn-soft" id="keySaveBtn">저장</button>
+        </form>
+        <p id="keyMsg" class="key-msg" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- Write -->
+      <section class="card write paper" aria-label="오늘의 일기 쓰기">
+        <form id="diaryForm" novalidate>
+          <label for="diaryInput" class="prompt">오늘 하루는 어땠나요?</label>
+          <textarea id="diaryInput" maxlength="500" rows="3"
+            placeholder="예: 오늘 발표를 무사히 끝내서 뿌듯했다"
+            aria-describedby="charCountWrap kbdHint"></textarea>
+          <div class="write-meta">
+            <span class="muted kbd-hint" id="kbdHint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 로 바로 분석</span>
+            <span class="muted counter" id="charCountWrap"><span id="charCount">0</span> / 500자</span>
+          </div>
+          <div class="write-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              <span class="spinner" id="submitSpinner" aria-hidden="true" hidden></span>
+              <span id="submitLabel">💌 감정 분석하기</span>
+            </button>
+          </div>
+        </form>
+        <div class="status" id="statusArea" aria-live="polite" aria-atomic="true">
+          <div class="status-box" id="statusBox" hidden>
+            <p class="status-text" id="statusMsg"></p>
+            <button type="button" class="btn btn-soft" id="retryBtn" hidden>다시 시도하기</button>
+            <button type="button" class="btn btn-soft" id="openKeyBtn" hidden>키 설정 열기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result -->
+      <section id="resultSection" class="card result" aria-labelledby="resultHeading" tabindex="-1" hidden>
+        <h2 class="sr-only" id="resultHeading">감정 분석 결과</h2>
+        <div class="result-emoji" id="resultEmoji" aria-hidden="true"></div>
+        <p class="result-emotion" id="resultEmotion"></p>
+        <div class="hearts" id="resultIntensity"></div>
+        <p class="empathy" id="resultEmpathy"></p>
+        <p class="model" id="resultModel"></p>
+      </section>
+
+      <!-- History -->
+      <section class="card" aria-labelledby="historyTitle">
+        <div class="history-head">
+          <h2 class="card-title" id="historyTitle">📖 나의 감정 일기</h2>
+          <div class="history-tools">
+            <button type="button" class="btn btn-ghost" id="sortBtn">최신순</button>
+            <button type="button" class="btn btn-ghost btn-danger-ghost" id="clearBtn">전체 삭제</button>
+          </div>
+        </div>
+        <p class="history-count" id="historyCount" aria-live="polite"></p>
+        <div id="entryList"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>기록은 이 브라우저(localStorage)에만 저장돼요.</p>
+      <p><button type="button" class="link-btn" id="resetKeyBtn">🔑 키 재설정</button></p>
+    </footer>
+  </div>
+
+<script>
+/* ==========================================================================
+ * AI 공감 다이어리 — core logic
+ * --------------------------------------------------------------------------
+ * PUBLIC API (window.DiaryApp) — UI code should use only these:
+ *
+ *  [API key]
+ *   loadApiKey(): Promise<boolean>
+ *       Tries ./.env via fetch (works over http), then localStorage.
+ *       Resolves true if a key is now available.
+ *   setApiKeyFromEnvText(text, {persist=true}): boolean
+ *       Parses OPENROUTER_API_KEY from .env text (e.g. from <input type=file>).
+ *   setApiKey(key, {persist=true}): boolean      — set a pasted key directly.
+ *   readEnvFile(file: File): Promise<boolean>     — FileReader + setApiKeyFromEnvText.
+ *   hasApiKey(): boolean
+ *   clearApiKey(): void                           — forget key (memory + localStorage).
+ *
+ *  [Analysis]
+ *   validateInput(text): { ok: boolean, value: string, error?: string }
+ *   analyzeEmotion(text): Promise<{emotion, emoji, intensity(1-5), empathy, model}>
+ *       Throws DiaryError { code, message(Korean) } with code in:
+ *       EMPTY_INPUT | TOO_LONG | NO_KEY | AUTH | RATE_LIMIT | TIMEOUT |
+ *       NETWORK | SERVER | BAD_RESPONSE | CREDIT   (STORAGE from saveEntry)
+ *       err.retryable === true means the fallback model was/will be tried.
+ *
+ *  [Storage] (localStorage key "aiDiary.entries")
+ *   saveEntry({text, emotion, emoji, intensity, empathy}): Entry
+ *   getEntries(): Entry[]        — newest first
+ *   deleteEntry(id): boolean
+ *   clearEntries(): void
+ *   Entry = { id, text, emotion, emoji, intensity, empathy, createdAt(ISO string) }
+ *
+ *  CONFIG: model names, timeout, limits.
+ * ========================================================================== */
+const DiaryApp = (() => {
+  'use strict';
+
+  const CONFIG = {
+    endpoint: 'https://openrouter.ai/api/v1/chat/completions',
+    primaryModel: 'google/gemma-4-31b-it:free',
+    fallbackModel: 'google/gemma-4-26b-a4b-it:free',
+    extraFallbackModels: ['nvidia/nemotron-3.5-lightning:free', 'meta/muse-ember-1.1:free'],
+    timeoutMs: 45000,
+    temperature: 0.7,
+    maxTokens: 2000, // reasoning fallback models need headroom
+    maxInputLength: 500,
+    storageKeyEntries: 'aiDiary.entries',
+    storageKeyApiKey: 'aiDiary.apiKey',
+    appTitle: 'AI 공감 다이어리',
+    appTitleHeader: 'AI Empathy Diary', // ASCII-only (HTTP header)
+  };
+
+  const SYSTEM_PROMPT = [
+    '당신은 따뜻하고 공감 능력이 뛰어난 심리 상담가입니다.',
+    '사용자가 오늘 하루에 대해 쓴 한 줄 일기를 읽고 핵심 감정을 분석한 뒤, 진심 어린 공감과 위로를 건네세요.',
+    '',
+    '반드시 아래 JSON 형식으로만 응답하세요. JSON 외의 설명, 마크다운, 코드블록은 절대 포함하지 마세요.',
+    '{"emotion": "<한국어 감정 단어 하나 (예: 기쁨, 뿌듯함, 설렘, 감사, 평온, 슬픔, 외로움, 불안, 분노, 피곤함, 후회)>",',
+    ' "emoji": "<감정을 나타내는 이모지 하나>",',
+    ' "intensity": <감정의 강도, 1~5 사이의 정수>,',
+    ' "empathy": "<사용자의 마음을 알아주고 위로/격려하는 따뜻한 한국어 문장 2~4개, 존댓말>"}',
+  ].join('\n');
+
+  /* ---------------- Errors ---------------- */
+  class DiaryError extends Error {
+    constructor(code, message, extra = {}) {
+      super(message);
+      this.name = 'DiaryError';
+      this.code = code;
+      Object.assign(this, extra);
+    }
+  }
+
+  /* ---------------- API key ---------------- */
+  let apiKey = null;
+
+  function safeStorageGet(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function safeStorageSet(key, value) {
+    try { localStorage.setItem(key, value); return true; } catch { return false; }
+  }
+  function safeStorageRemove(key) {
+    try { localStorage.removeItem(key); } catch { /* ignore */ }
+  }
+
+  /** Extract OPENROUTER_API_KEY from .env-format text. Returns string or null. */
+  function parseEnvKey(text) {
+    if (typeof text !== 'string') return null;
+    for (const rawLine of text.split(/\r?\n/)) {
+      const line = rawLine.replace(/^﻿/, '').trim();
+      if (!line || line.startsWith('#')) continue;
+      const m = line.match(/^(?:export\s+)?OPENROUTER_API_KEY\s*=\s*(.*)$/);
+      if (!m) continue;
+      let value = m[1].trim();
+      const q = value[0];
+      if ((q === '"' || q === "'") && value.indexOf(q, 1) > 0) {
+        value = value.slice(1, value.indexOf(q, 1));
+      } else {
+        value = value.replace(/\s+#.*$/, ''); // inline comment
+      }
+      value = value.replace(/\r/g, '').trim();
+      return value || null;
+    }
+    return null;
+  }
+
+  function setApiKey(key, { persist = true } = {}) {
+    const k = typeof key === 'string' ? key.replace(/[\r\n]/g, '').trim().replace(/^["']|["']$/g, '') : '';
+    if (!k) return false;
+    apiKey = k;
+    if (persist) safeStorageSet(CONFIG.storageKeyApiKey, k);
+    return true;
+  }
+
+  function setApiKeyFromEnvText(text, { persist = true } = {}) {
+    const k = parseEnvKey(text);
+    return k ? setApiKey(k, { persist }) : false;
+  }
+
+  function readEnvFile(file) {
+    return new Promise((resolve) => {
+      if (!file) return resolve(false);
+      const reader = new FileReader();
+      reader.onload = () => resolve(setApiKeyFromEnvText(String(reader.result || '')));
+      reader.onerror = () => resolve(false);
+      reader.readAsText(file);
+    });
+  }
+
+  /** Automatic load: ./.env (http only) → localStorage. Does NOT persist the .env key. */
+  async function loadApiKey() {
+    if (location.protocol !== 'file:') {
+      try {
+        const res = await fetch('./.env', { cache: 'no-store' });
+        if (res.ok) {
+          const text = await res.text();
+          if (setApiKeyFromEnvText(text, { persist: false })) return true;
+        }
+      } catch { /* fall through */ }
+    }
+    const stored = safeStorageGet(CONFIG.storageKeyApiKey);
+    if (stored) { apiKey = stored; return true; }
+    return hasApiKey();
+  }
+
+  function hasApiKey() { return !!apiKey; }
+
+  function clearApiKey() {
+    apiKey = null;
+    safeStorageRemove(CONFIG.storageKeyApiKey);
+  }
+
+  /* ---------------- Input validation ---------------- */
+  function validateInput(text) {
+    const value = typeof text === 'string' ? text.trim() : '';
+    if (!value) return { ok: false, value, error: '오늘 하루를 한 줄이라도 적어주세요.' };
+    if (value.length > CONFIG.maxInputLength) {
+      return { ok: false, value, error: `일기는 ${CONFIG.maxInputLength}자 이내로 적어주세요. (현재 ${value.length}자)` };
+    }
+    return { ok: true, value };
+  }
+
+  /* ---------------- LLM response parsing ---------------- */
+  const FALLBACK_RESULT = {
+    emotion: '복합적인 감정',
+    emoji: '💭',
+    intensity: 3,
+    empathy: '오늘 하루도 정말 수고 많으셨어요. 어떤 마음이든 이렇게 기록해 주신 것만으로도 충분히 의미 있어요. 오늘 밤은 스스로를 조금 더 다정하게 대해 주세요.',
+  };
+
+  function extractJsonObject(content) {
+    if (typeof content !== 'string') return null;
+    let s = content.replace(/```(?:json)?/gi, '').trim();
+    const start = s.indexOf('{');
+    if (start < 0) return null;
+    // Find the matching closing brace (string-aware).
+    let depth = 0, inStr = false, esc = false;
+    for (let i = start; i < s.length; i++) {
+      const c = s[i];
+      if (inStr) {
+        if (esc) esc = false;
+        else if (c === '\\') esc = true;
+        else if (c === '"') inStr = false;
+        continue;
+      }
+      if (c === '"') inStr = true;
+      else if (c === '{') depth++;
+      else if (c === '}' && --depth === 0) {
+        try { return JSON.parse(s.slice(start, i + 1)); } catch { return null; }
+      }
+    }
+    return null;
+  }
+
+  /** Normalize model output into a safe result object (never throws). */
+  function parseAnalysis(content) {
+    const obj = extractJsonObject(content);
+    if (!obj || typeof obj !== 'object') {
+      const text = typeof content === 'string' ? content.trim() : '';
+      // If the model replied with plain prose, use it as the empathy text.
+      return { ...FALLBACK_RESULT, empathy: text && text.length < 800 && !text.includes('{') ? text : FALLBACK_RESULT.empathy, parsed: false };
+    }
+    const str = (v) => (typeof v === 'string' ? v.trim() : '');
+    let intensity = Math.round(Number(obj.intensity));
+    if (!Number.isFinite(intensity)) intensity = FALLBACK_RESULT.intensity;
+    intensity = Math.min(5, Math.max(1, intensity));
+    const emojiMatch = str(obj.emoji).match(/\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*/u);
+    return {
+      emotion: str(obj.emotion) || FALLBACK_RESULT.emotion,
+      emoji: emojiMatch ? emojiMatch[0] : (str(obj.emoji) || FALLBACK_RESULT.emoji),
+      intensity,
+      empathy: str(obj.empathy) || FALLBACK_RESULT.empathy,
+      parsed: true,
+    };
+  }
+
+  /* ---------------- OpenRouter call ---------------- */
+  function buildRequestBody(model, text) {
+    return {
+      model,
+      messages: [
+        { role: 'system', content: SYSTEM_PROMPT },
+        { role: 'user', content: `오늘의 일기: "${text}"` },
+      ],
+      temperature: CONFIG.temperature,
+      max_tokens: CONFIG.maxTokens,
+      reasoning: { effort: 'low', exclude: true },
+    };
+  }
+
+  async function callModel(model, text) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), CONFIG.timeoutMs);
+    let res;
+    try {
+      res = await fetch(CONFIG.endpoint, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+          'HTTP-Referer': (location.origin && location.origin !== 'null') ? location.origin : 'http://localhost',
+          // Header values must be ISO-8859-1; Korean text would make fetch() throw.
+          'X-Title': CONFIG.appTitleHeader,
+        },
+        body: JSON.stringify(buildRequestBody(model, text)),
+        signal: controller.signal,
+      });
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        throw new DiaryError('TIMEOUT', `AI 응답이 ${CONFIG.timeoutMs / 1000}초 안에 오지 않았어요. 잠시 후 다시 시도해 주세요.`, { retryable: true });
+      }
+      throw new DiaryError('NETWORK', '네트워크에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.', { retryable: true });
+    } finally {
+      clearTimeout(timer);
+    }
+
+    let data = null;
+    try { data = await res.json(); } catch { /* non-JSON body */ }
+
+    if (!res.ok) {
+      const detail = data && data.error && data.error.message ? ` (${data.error.message})` : '';
+      if (res.status === 401 || res.status === 403) {
+        throw new DiaryError('AUTH', 'API 키 오류: 키가 올바르지 않거나 만료되었어요. .env의 OPENROUTER_API_KEY를 확인해 주세요.', { status: res.status, retryable: false });
+      }
+      if (res.status === 429) {
+        throw new DiaryError('RATE_LIMIT', '요청 한도를 초과했어요. 무료 모델은 사용량 제한이 있으니 잠시 후 다시 시도해 주세요.', { status: 429, retryable: true });
+      }
+      if (res.status === 402) {
+        throw new DiaryError('CREDIT', '계정 크레딧이 부족해요. OpenRouter 계정 상태를 확인해 주세요.', { status: 402, retryable: false });
+      }
+      const retryable = res.status >= 500 || res.status === 404 || res.status === 408;
+      throw new DiaryError('SERVER', `AI 서버 오류가 발생했어요. (HTTP ${res.status})${detail}`, { status: res.status, retryable });
+    }
+
+    // OpenRouter can return 200 with an error object.
+    if (data && data.error) {
+      const code = Number(data.error.code);
+      if (code === 429) throw new DiaryError('RATE_LIMIT', '요청 한도를 초과했어요. 잠시 후 다시 시도해 주세요.', { status: 429, retryable: true });
+      throw new DiaryError('SERVER', `AI 서버 오류가 발생했어요. (${data.error.message || '알 수 없는 오류'})`, { retryable: true });
+    }
+
+    const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if (!content || !String(content).trim()) {
+      throw new DiaryError('BAD_RESPONSE', 'AI가 빈 응답을 보냈어요. 다시 시도해 주세요.', { retryable: true });
+    }
+    return String(content);
+  }
+
+  /** Analyze one diary line. Tries primary model, then fallback on retryable errors. */
+  async function analyzeEmotion(text) {
+    const v = validateInput(text);
+    if (!v.ok) throw new DiaryError(v.value ? 'TOO_LONG' : 'EMPTY_INPUT', v.error);
+    if (!hasApiKey()) throw new DiaryError('NO_KEY', 'API 키가 설정되지 않았어요. .env 파일을 선택하거나 키를 입력해 주세요.');
+
+    let lastError = null;
+    for (const model of [CONFIG.primaryModel, CONFIG.fallbackModel, ...(CONFIG.extraFallbackModels || [])]) {
+      try {
+        const content = await callModel(model, v.value);
+        const result = parseAnalysis(content);
+        // A reply that looks like JSON but is cut off / malformed: try the other model instead of saving a generic result.
+        if (!result.parsed && content.includes('{')) {
+          throw new DiaryError('BAD_RESPONSE', 'AI 응답을 해석하지 못했어요. 다시 시도해 주세요.', { retryable: true });
+        }
+        delete result.parsed;
+        return { ...result, model };
+      } catch (err) {
+        lastError = err;
+        if (!(err instanceof DiaryError) || !err.retryable) throw err;
+      }
+    }
+    throw lastError;
+  }
+
+  /* ---------------- Storage ---------------- */
+  function readAll() {
+    const raw = safeStorageGet(CONFIG.storageKeyEntries);
+    if (!raw) return [];
+    try {
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) throw new Error('not array');
+      return arr.filter((e) => e && typeof e === 'object' && e.id && typeof e.text === 'string');
+    } catch {
+      // Corrupted data: back it up once and start fresh.
+      safeStorageSet(CONFIG.storageKeyEntries + '.corrupt.' + Date.now(), raw);
+      safeStorageRemove(CONFIG.storageKeyEntries);
+      return [];
+    }
+  }
+
+  function writeAll(entries) {
+    if (!safeStorageSet(CONFIG.storageKeyEntries, JSON.stringify(entries))) {
+      throw new DiaryError('STORAGE', '기록을 저장하지 못했어요. 브라우저 저장공간을 확인해 주세요.');
+    }
+  }
+
+  function makeId() {
+    return (crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function saveEntry({ text, emotion, emoji, intensity, empathy }) {
+    const entry = {
+      id: makeId(),
+      text: String(text || '').trim().slice(0, CONFIG.maxInputLength),
+      emotion: String(emotion || ''),
+      emoji: String(emoji || ''),
+      intensity: Math.min(5, Math.max(1, Math.round(Number(intensity)) || 3)),
+      empathy: String(empathy || ''),
+      createdAt: new Date().toISOString(),
+    };
+    const entries = readAll();
+    entries.push(entry);
+    writeAll(entries);
+    return entry;
+  }
+
+  function getEntries() {
+    return readAll().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  }
+
+  function deleteEntry(id) {
+    const entries = readAll();
+    const next = entries.filter((e) => e.id !== id);
+    if (next.length === entries.length) return false;
+    writeAll(next);
+    return true;
+  }
+
+  function clearEntries() { safeStorageRemove(CONFIG.storageKeyEntries); }
+
+  return {
+    CONFIG, SYSTEM_PROMPT, DiaryError,
+    loadApiKey, setApiKey, setApiKeyFromEnvText, readEnvFile, hasApiKey, clearApiKey,
+    validateInput, analyzeEmotion, parseAnalysis,
+    saveEntry, getEntries, deleteEntry, clearEntries,
+  };
+})();
+window.DiaryApp = DiaryApp;
+
+/* ==========================================================================
+ * UI layer — DOM wiring only; all logic goes through DiaryApp.
+ * Security: user text and AI output are only ever inserted via textContent.
+ * ========================================================================== */
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    todayDate: $('todayDate'),
+    keySection: $('keySection'), envFileInput: $('envFileInput'), envPickBtn: $('envPickBtn'),
+    keyForm: $('keyForm'), keyInput: $('keyInput'), keyMsg: $('keyMsg'), keyTitle: $('keyTitle'),
+    diaryForm: $('diaryForm'), diaryInput: $('diaryInput'), charCount: $('charCount'), charCountWrap: $('charCountWrap'),
+    submitBtn: $('submitBtn'), submitSpinner: $('submitSpinner'), submitLabel: $('submitLabel'),
+    statusBox: $('statusBox'), statusMsg: $('statusMsg'), retryBtn: $('retryBtn'), openKeyBtn: $('openKeyBtn'),
+    resultSection: $('resultSection'), resultEmoji: $('resultEmoji'), resultEmotion: $('resultEmotion'),
+    resultIntensity: $('resultIntensity'), resultEmpathy: $('resultEmpathy'), resultModel: $('resultModel'),
+    historyTitle: $('historyTitle'), historyCount: $('historyCount'), sortBtn: $('sortBtn'),
+    entryList: $('entryList'), clearBtn: $('clearBtn'), resetKeyBtn: $('resetKeyBtn'),
+  };
+  const MAX = (DiaryApp.CONFIG && DiaryApp.CONFIG.maxInputLength) || 500;
+  const SUBMIT_LABEL = '💌 감정 분석하기';
+  const BUSY_LABEL = 'AI가 마음을 읽고 있어요…';
+
+  let busy = false;
+  let lastText = '';          // text of the last failed attempt (for retry)
+  let newestFirst = true;     // history sort order
+  let justAddedId = null;     // for entry fade-in
+  const keyReady = DiaryApp.loadApiKey().catch(() => false); // initial key lookup (.env / localStorage)
+
+  /* ---------------- helpers ---------------- */
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = String(text);
+    return node;
+  }
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const HEART_PATH = 'M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z';
+
+  /** Fill `container` with 5 hearts; returns container. */
+  function renderHearts(container, intensity, withLabel) {
+    const n = Math.min(5, Math.max(1, Math.round(Number(intensity)) || 3));
+    container.replaceChildren();
+    container.setAttribute('role', 'img');
+    container.setAttribute('aria-label', `감정 강도 5단계 중 ${n}`);
+    for (let i = 1; i <= 5; i++) {
+      const span = el('span', 'heart ' + (i <= n ? 'on' : 'off'));
+      span.setAttribute('aria-hidden', 'true');
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('focusable', 'false');
+      const path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('d', HEART_PATH);
+      svg.append(path);
+      span.append(svg);
+      container.append(span);
+    }
+    if (withLabel) {
+      const lbl = el('span', 'intensity-label', `강도 ${n}/5`);
+      lbl.setAttribute('aria-hidden', 'true');
+      container.append(lbl);
+    }
+    return container;
+  }
+
+  function toDate(iso) { const d = new Date(iso); return isNaN(d) ? null : d; }
+  function dayKey(d) { return d ? `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}` : 'unknown'; }
+  function dayLabel(d) {
+    if (!d) return '날짜 미상';
+    const today = new Date();
+    const yest = new Date(); yest.setDate(today.getDate() - 1);
+    const base = d.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
+    if (dayKey(d) === dayKey(today)) return `오늘 · ${base}`;
+    if (dayKey(d) === dayKey(yest)) return `어제 · ${base}`;
+    return base;
+  }
+  function timeLabel(d) { return d ? d.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' }) : ''; }
+
+  function restartAnimation(node, cls) {
+    node.classList.remove(cls);
+    void node.offsetWidth; // reflow so the animation replays
+    node.classList.add(cls);
+  }
+
+  /* ---------------- status / errors ---------------- */
+  function clearStatus() {
+    els.statusBox.hidden = true;
+    els.statusMsg.textContent = '';
+    els.retryBtn.hidden = true;
+    els.openKeyBtn.hidden = true;
+  }
+  function showInfo(msg) {
+    els.statusBox.className = 'status-box info';
+    els.statusMsg.textContent = msg;
+    els.retryBtn.hidden = true;
+    els.openKeyBtn.hidden = true;
+    els.statusBox.hidden = false;
+  }
+  function showError(msg, { retry = false, openKey = false } = {}) {
+    els.statusBox.className = 'status-box error';
+    els.statusMsg.textContent = '😢 ' + msg;
+    els.retryBtn.hidden = !retry;
+    els.openKeyBtn.hidden = !openKey;
+    els.statusBox.hidden = false;
+  }
+
+  /* ---------------- API key panel ---------------- */
+  function setKeyMsg(msg, kind) {
+    els.keyMsg.textContent = msg;
+    els.keyMsg.className = 'key-msg' + (kind ? ' ' + kind : '');
+  }
+  function openKeyPanel({ focus = true } = {}) {
+    els.keySection.hidden = false;
+    if (focus) {
+      els.keySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      els.envPickBtn.focus({ preventScroll: true });
+    }
+  }
+  function updateKeyUI() {
+    els.keySection.hidden = DiaryApp.hasApiKey();
+  }
+  function onKeyReady(msg) {
+    setKeyMsg(msg, 'ok');
+    els.keySection.hidden = true;
+    // If the last error was key-related, swap it for a friendly note.
+    showInfo('🔑 ' + msg + ' 이제 일기를 분석할 수 있어요.');
+    els.diaryInput.focus();
+  }
+
+  /* ---------------- char counter ---------------- */
+  function updateCounter() {
+    const len = els.diaryInput.value.length;
+    els.charCount.textContent = String(len);
+    els.charCountWrap.classList.toggle('near', len >= MAX * 0.9);
+  }
+
+  /* ---------------- busy state ---------------- */
+  function setBusy(on) {
+    busy = on;
+    els.submitBtn.disabled = on;
+    els.retryBtn.disabled = on;
+    els.submitSpinner.hidden = !on;
+    els.submitLabel.textContent = on ? BUSY_LABEL : SUBMIT_LABEL;
+    els.diaryForm.setAttribute('aria-busy', on ? 'true' : 'false');
+  }
+
+  /* ---------------- result ---------------- */
+  function showResult(r) {
+    els.resultEmoji.textContent = r.emoji || '💭';
+    els.resultEmotion.textContent = r.emotion || '';
+    renderHearts(els.resultIntensity, r.intensity, true);
+    els.resultEmpathy.textContent = r.empathy || '';
+    els.resultModel.textContent = r.model ? `분석 모델 · ${r.model}` : '';
+    els.resultSection.setAttribute('aria-label', `감정 분석 결과: ${r.emotion}, 강도 ${r.intensity}/5`);
+    els.resultSection.hidden = false;
+    restartAnimation(els.resultSection, 'fade-in');
+    restartAnimation(els.resultEmoji, 'pop');
+  }
+
+  /* ---------------- history ---------------- */
+  function renderEntries() {
+    let entries = [];
+    try { entries = DiaryApp.getEntries(); } catch { entries = []; }
+    if (!newestFirst) entries = entries.slice().reverse();
+
+    els.entryList.replaceChildren();
+    els.clearBtn.disabled = entries.length === 0;
+    els.sortBtn.disabled = entries.length < 2;
+    els.historyCount.textContent = entries.length ? `지금까지 ${entries.length}개의 마음을 기록했어요.` : '';
+
+    if (!entries.length) {
+      const empty = el('div', 'empty');
+      const emo = el('span', 'empty-emoji', '🌱');
+      emo.setAttribute('aria-hidden', 'true');
+      empty.append(emo,
+        el('p', '', '아직 기록된 일기가 없어요.'),
+        el('p', 'muted', '오늘의 한 줄을 적고 첫 번째 마음을 남겨 보세요.'));
+      els.entryList.append(empty);
+      return;
+    }
+
+    let currentKey = null;
+    let list = null;
+    for (const e of entries) {
+      const d = toDate(e.createdAt);
+      const key = dayKey(d);
+      if (key !== currentKey) {
+        currentKey = key;
+        const group = el('section', 'day-group');
+        const h = el('h3', 'day-title', dayLabel(d));
+        list = el('ul', 'entry-list');
+        group.append(h, list);
+        els.entryList.append(group);
+      }
+      list.append(renderEntry(e, d));
+    }
+    justAddedId = null;
+  }
+
+  function renderEntry(e, d) {
+    const li = el('li', 'entry' + (e.id === justAddedId ? ' new' : ''));
+    li.dataset.id = e.id;
+
+    const emoji = el('span', 'entry-emoji', e.emoji || '💭');
+    emoji.setAttribute('aria-hidden', 'true');
+
+    const top = el('div', 'entry-top');
+    const emotion = el('span', 'entry-emotion', e.emotion || '감정');
+    const hearts = renderHearts(el('span', 'hearts'), e.intensity, false);
+    const time = el('time', 'entry-time', timeLabel(d));
+    if (d) time.dateTime = d.toISOString();
+    top.append(emotion, hearts, time);
+
+    const del = el('button', 'btn btn-ghost btn-danger-ghost entry-del', '삭제');
+    del.type = 'button';
+    del.setAttribute('aria-label', `${timeLabel(d)} ${e.emotion || ''} 기록 삭제`.trim());
+    del.addEventListener('click', () => onDelete(e, li));
+
+    const text = el('p', 'entry-text', e.text);
+
+    li.append(emoji, top, del, text);
+
+    if (e.empathy) {
+      const details = el('details');
+      const summary = el('summary', '', 'AI의 공감 메시지 보기');
+      const emp = el('p', 'entry-empathy', e.empathy);
+      details.append(summary, emp);
+      li.append(details);
+    }
+    return li;
+  }
+
+  function onDelete(e, li) {
+    const preview = e.text.length > 30 ? e.text.slice(0, 30) + '…' : e.text;
+    if (!confirm(`이 기록을 삭제할까요?\n\n"${preview}"`)) return;
+    // Keep keyboard focus near where it was.
+    const allDel = Array.from(els.entryList.querySelectorAll('.entry-del'));
+    const idx = allDel.indexOf(li.querySelector('.entry-del'));
+    try { DiaryApp.deleteEntry(e.id); } catch (err) { showError(err && err.message ? err.message : '삭제하지 못했어요.'); return; }
+    renderEntries();
+    const after = els.entryList.querySelectorAll('.entry-del');
+    if (after.length) after[Math.min(idx, after.length - 1)].focus();
+    else els.historyTitle.focus();
+  }
+
+  /* ---------------- submit ---------------- */
+  async function analyze(text) {
+    if (busy) return;
+    const v = DiaryApp.validateInput(text);
+    if (!v.ok) {
+      showError(v.error);
+      els.diaryInput.focus();
+      return;
+    }
+    if (!DiaryApp.hasApiKey()) await keyReady; // the page may still be reading .env
+    if (busy) return;
+    if (!DiaryApp.hasApiKey()) {
+      showError('먼저 API 키를 설정해 주세요. 위의 열쇠 안내를 따라 주시면 돼요.', { openKey: true });
+      openKeyPanel();
+      return;
+    }
+
+    lastText = v.value;
+    setBusy(true);
+    els.resultSection.hidden = true; // don't leave a stale result next to a new error
+    showInfo('🍵 ' + BUSY_LABEL + ' 잠시만 기다려 주세요.');
+    try {
+      const result = await DiaryApp.analyzeEmotion(v.value);
+      let saved = null;
+      try {
+        saved = DiaryApp.saveEntry({ text: v.value, ...result });
+      } catch (err) {
+        // Show the analysis anyway; just warn that saving failed.
+        showResult(result);
+        showError(err && err.message ? err.message : '기록을 저장하지 못했어요.');
+        return;
+      }
+      justAddedId = saved && saved.id;
+      lastText = '';
+      showResult(result);
+      if (els.diaryInput.value.trim() === v.value) els.diaryInput.value = '';
+      updateCounter();
+      showInfo('💛 오늘의 마음을 일기장에 담았어요.');
+      renderEntries();
+      els.resultSection.focus({ preventScroll: true });
+      els.resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (err) {
+      const code = err && err.code;
+      const msg = err && err.message ? err.message : '알 수 없는 오류가 발생했어요. 잠시 후 다시 시도해 주세요.';
+      if (code === 'AUTH' || code === 'NO_KEY') {
+        if (code === 'AUTH') DiaryApp.clearApiKey();
+        setKeyMsg(code === 'AUTH' ? 'API 키가 올바르지 않은 것 같아요. 다시 설정해 주세요.' : '', code === 'AUTH' ? 'err' : '');
+        showError(msg, { openKey: true });
+        openKeyPanel();
+      } else {
+        const retry = !!(err && err.retryable) || code === 'NETWORK' || code === 'TIMEOUT' || code === 'RATE_LIMIT';
+        showError(msg, { retry });
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /* ---------------- events ---------------- */
+  els.diaryForm.addEventListener('submit', (ev) => { ev.preventDefault(); analyze(els.diaryInput.value); });
+  els.diaryInput.addEventListener('input', updateCounter);
+  els.diaryInput.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey) && !ev.isComposing) {
+      ev.preventDefault();
+      analyze(els.diaryInput.value);
+    }
+  });
+  els.retryBtn.addEventListener('click', () => {
+    analyze(lastText || els.diaryInput.value);
+  });
+  els.openKeyBtn.addEventListener('click', () => openKeyPanel());
+
+  els.sortBtn.addEventListener('click', () => {
+    newestFirst = !newestFirst;
+    els.sortBtn.textContent = newestFirst ? '최신순' : '오래된순';
+    els.sortBtn.setAttribute('aria-label', `정렬 순서: ${newestFirst ? '최신순' : '오래된순'} (눌러서 바꾸기)`);
+    renderEntries();
+  });
+
+  els.clearBtn.addEventListener('click', () => {
+    let count = 0;
+    try { count = DiaryApp.getEntries().length; } catch { /* ignore */ }
+    if (!count) return;
+    if (!confirm(`기록된 일기 ${count}개를 모두 삭제할까요?\n삭제한 기록은 되돌릴 수 없어요.`)) return;
+    DiaryApp.clearEntries();
+    renderEntries();
+    els.resultSection.hidden = true;
+    showInfo('🧹 모든 기록을 지웠어요.');
+    els.historyTitle.focus();
+  });
+
+  els.envPickBtn.addEventListener('click', () => els.envFileInput.click());
+  els.envFileInput.addEventListener('change', async () => {
+    const file = els.envFileInput.files && els.envFileInput.files[0];
+    if (!file) return;
+    let ok = false;
+    try { ok = await DiaryApp.readEnvFile(file); } catch { ok = false; }
+    els.envFileInput.value = '';
+    if (ok) onKeyReady('.env에서 키를 불러왔어요.');
+    else setKeyMsg('이 파일에서 OPENROUTER_API_KEY를 찾지 못했어요. 올바른 .env 파일인지 확인해 주세요.', 'err');
+  });
+
+  els.keyForm.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const ok = DiaryApp.setApiKey(els.keyInput.value);
+    els.keyInput.value = '';
+    if (ok) onKeyReady('키를 저장했어요.');
+    else { setKeyMsg('키를 입력해 주세요.', 'err'); els.keyInput.focus(); }
+  });
+
+  els.resetKeyBtn.addEventListener('click', () => {
+    if (DiaryApp.hasApiKey() && !confirm('저장된 API 키를 지우고 다시 설정할까요?')) return;
+    DiaryApp.clearApiKey();
+    setKeyMsg('');
+    openKeyPanel();
+  });
+
+  /* ---------------- init ---------------- */
+  els.historyTitle.tabIndex = -1;
+  els.todayDate.textContent = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+  els.diaryInput.maxLength = MAX;
+  setBusy(false);
+  updateCounter();
+  renderEntries();
+  keyReady.then(updateKeyUI, updateKeyUI);
+})();
+</script>
+</body>
+</html>
