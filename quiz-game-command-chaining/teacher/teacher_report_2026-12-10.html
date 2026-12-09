@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퀴즈 성적 종합 보고서 2026-12-10</title>
+<style>
+  :root { --ink: #1f2430; --muted: #5b6272; --line: #e3e6ee; --brand: #4b5fb8; --bg: #f4f5fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 1040px; margin: 32px auto; padding: 32px; background: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgb(0 0 0 / 0.08); }
+  h1 { margin: 0 0 4px; font-size: 26px; text-align: center; }
+  .meta { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+  .notice { text-align: center; font-size: 12px; color: #8a5a00; background: #fff6e0; border-radius: 8px; padding: 6px; margin: 12px 0 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .card { background: linear-gradient(135deg, #5a6fd0, #7a4fae); color: #fff; border-radius: 12px; padding: 16px; text-align: center; }
+  .card span { display: block; font-size: 13px; opacity: 0.85; }
+  .card b { font-size: 28px; }
+  h2 { font-size: 18px; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { background: #f7f8fc; color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .grade { display: inline-block; min-width: 26px; text-align: center; border-radius: 999px; padding: 2px 8px; font-weight: 700; font-size: 12px; }
+  .A { background: #dff3e4; color: #1d6b34; } .B { background: #dde9fb; color: #1f4f9a; }
+  .C { background: #fdf1d6; color: #8a5a00; } .D { background: #fde0e0; color: #a12a2a; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .bar { display: grid; grid-template-columns: 80px 1fr auto; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; }
+  .bar div { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--brand); }
+  ul.tips li { margin: 6px 0; line-height: 1.6; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>📊 퀴즈 성적 종합 보고서</h1>
+  <p class="meta">생성 일시: 2026. 12. 10. 오전 1:25:33 · 등급 기준: 상대평가 (A 상위 20%, B 상위 40%, C 상위 70%, 나머지 D)</p>
+  <p class="notice">실습용 가상 데이터입니다. 실제 학생 기록이 아닙니다. records는 앱의 GameRecord와 같은 모양입니다.</p>
+  <section class="cards" aria-label="요약">
+    <div class="card"><span>총 학생 수</span><b>20명</b></div>
+    <div class="card"><span>전체 평균</span><b>72.4점</b></div>
+    <div class="card"><span>최고 점수</span><b>86.9점</b></div>
+    <div class="card"><span>최저 점수</span><b>55.6점</b></div>
+  </section>
+
+  <h2>🏆 우수 학생 (상위 5명)</h2>
+  <table><thead><tr><th class="num">순위</th><th>이름</th><th>반</th><th class="num">평균 점수</th><th>등급</th></tr></thead><tbody>
+<tr><td class="num">1</td><td>정수민</td><td>4반</td><td class="num">86.9점</td><td><span class="grade A">A</span></td></tr>
+<tr><td class="num">2</td><td>강현우</td><td>1반</td><td class="num">85.8점</td><td><span class="grade A">A</span></td></tr>
+<tr><td class="num">3</td><td>권지우</td><td>3반</td><td class="num">84.7점</td><td><span class="grade A">A</span></td></tr>
+<tr><td class="num">4</td><td>최예진</td><td>2반</td><td class="num">80점</td><td><span class="grade A">A</span></td></tr>
+<tr><td class="num">5</td><td>송다은</td><td>1반</td><td class="num">80점</td><td><span class="grade A">A</span></td></tr>
+</tbody></table>
+
+  <div class="grid2">
+    <section>
+      <h2>카테고리별 평균 정답률</h2>
+      <div class="bar"><span>한국사</span><div><i style="width:71.4%"></i></div><span>71.4%</span></div>
+      <div class="bar"><span>과학</span><div><i style="width:73.6%"></i></div><span>73.6%</span></div>
+      <div class="bar"><span>지리</span><div><i style="width:71.8%"></i></div><span>71.8%</span></div>
+      <div class="bar"><span>일반상식</span><div><i style="width:72.7%"></i></div><span>72.7%</span></div>
+    </section>
+    <section>
+      <h2>반별 평균 점수</h2>
+      <div class="bar"><span>1반 (5명)</span><div><i style="width:74%"></i></div><span>74점</span></div>
+      <div class="bar"><span>2반 (5명)</span><div><i style="width:68.4%"></i></div><span>68.4점</span></div>
+      <div class="bar"><span>3반 (5명)</span><div><i style="width:74.5%"></i></div><span>74.5점</span></div>
+      <div class="bar"><span>4반 (5명)</span><div><i style="width:72.6%"></i></div><span>72.6점</span></div>
+      <h2>등급 분포</h2>
+      <div class="bar"><span>A 등급</span><div><i style="width:25%"></i></div><span>25% (5명)</span></div>
+      <div class="bar"><span>B 등급</span><div><i style="width:20%"></i></div><span>20% (4명)</span></div>
+      <div class="bar"><span>C 등급</span><div><i style="width:25%"></i></div><span>25% (5명)</span></div>
+      <div class="bar"><span>D 등급</span><div><i style="width:30%"></i></div><span>30% (6명)</span></div>
+    </section>
+  </div>
+
+  <h2>📝 교육 제안</h2>
+  <ul class="tips"><li>학급 전체 약점은 <b>한국사</b>(평균 정답률 71.4%)입니다. 다음 수업에서 한국사 카테고리 연습 모드를 과제로 내 보세요.</li><li>강점은 <b>과학</b>(73.6%)입니다. 이 카테고리는 어려운 문제를 추가해 변별력을 높일 수 있습니다.</li><li>개별 지도가 필요한 학생 10명: 송다은(A, 추세 -5), 김민준(C, 추세 -7.5), 한승민(C, 추세 -7.5), 임하윤(C, 추세 -6.9), 오유진(D), 윤도현(D, 추세 -5), 장서준(D), 배준서(D), 이서연(D), 서민재(D).</li></ul>
+
+  <h2>전체 학생</h2>
+  <table><thead><tr><th class="num">순위</th><th>학생ID</th><th>이름</th><th>반</th><th class="num">평균 점수</th><th class="num">평균 게임 점수</th><th class="num">응시</th><th>약점</th><th>등급</th></tr></thead><tbody>
+<tr><td class="num">1</td><td>STU004</td><td>정수민</td><td>4반</td><td class="num">86.9점</td><td class="num">439점</td><td class="num">9회</td><td>지리</td><td><span class="grade A">A</span></td></tr>
+<tr><td class="num">2</td><td>STU005</td><td>강현우</td><td>1반</td><td class="num">85.8점</td><td class="num">427점</td><td class="num">9회</td><td>과학</td><td><span class="grade A">A</span></td></tr>
+<tr><td class="num">3</td><td>STU011</td><td>권지우</td><td>3반</td><td class="num">84.7점</td><td class="num">422점</td><td class="num">9회</td><td>한국사</td><td><span class="grade A">A</span></td></tr>
+<tr><td class="num">4</td><td>STU010</td><td>최예진</td><td>2반</td><td class="num">80점</td><td class="num">406점</td><td class="num">7회</td><td>한국사</td><td><span class="grade A">A</span></td></tr>
+<tr><td class="num">5</td><td>STU017</td><td>송다은</td><td>1반</td><td class="num">80점</td><td class="num">403점</td><td class="num">5회</td><td>일반상식</td><td><span class="grade A">A</span></td></tr>
+<tr><td class="num">6</td><td>STU015</td><td>신하은</td><td>3반</td><td class="num">75.6점</td><td class="num">382점</td><td class="num">9회</td><td>지리</td><td><span class="grade B">B</span></td></tr>
+<tr><td class="num">7</td><td>STU019</td><td>홍지민</td><td>3반</td><td class="num">75.3점</td><td class="num">375점</td><td class="num">10회</td><td>과학</td><td><span class="grade B">B</span></td></tr>
+<tr><td class="num">8</td><td>STU003</td><td>박지호</td><td>3반</td><td class="num">75점</td><td class="num">381점</td><td class="num">5회</td><td>과학</td><td><span class="grade B">B</span></td></tr>
+<tr><td class="num">9</td><td>STU006</td><td>조은서</td><td>2반</td><td class="num">75점</td><td class="num">373점</td><td class="num">5회</td><td>일반상식</td><td><span class="grade B">B</span></td></tr>
+<tr><td class="num">10</td><td>STU018</td><td>양현서</td><td>2반</td><td class="num">74.8점</td><td class="num">373점</td><td class="num">10회</td><td>지리</td><td><span class="grade C">C</span></td></tr>
+<tr><td class="num">11</td><td>STU001</td><td>김민준</td><td>1반</td><td class="num">73.6점</td><td class="num">374점</td><td class="num">7회</td><td>과학</td><td><span class="grade C">C</span></td></tr>
+<tr><td class="num">12</td><td>STU020</td><td>문서영</td><td>4반</td><td class="num">73.5점</td><td class="num">363점</td><td class="num">5회</td><td>지리</td><td><span class="grade C">C</span></td></tr>
+<tr><td class="num">13</td><td>STU012</td><td>한승민</td><td>4반</td><td class="num">72.5점</td><td class="num">361점</td><td class="num">5회</td><td>과학</td><td><span class="grade C">C</span></td></tr>
+<tr><td class="num">14</td><td>STU008</td><td>임하윤</td><td>4반</td><td class="num">70.9점</td><td class="num">358점</td><td class="num">8회</td><td>지리</td><td><span class="grade C">C</span></td></tr>
+<tr><td class="num">15</td><td>STU013</td><td>오유진</td><td>1반</td><td class="num">70점</td><td class="num">350점</td><td class="num">7회</td><td>과학</td><td><span class="grade D">D</span></td></tr>
+<tr><td class="num">16</td><td>STU007</td><td>윤도현</td><td>3반</td><td class="num">61.9점</td><td class="num">308점</td><td class="num">8회</td><td>한국사</td><td><span class="grade D">D</span></td></tr>
+<tr><td class="num">17</td><td>STU009</td><td>장서준</td><td>1반</td><td class="num">60.8점</td><td class="num">304점</td><td class="num">9회</td><td>지리</td><td><span class="grade D">D</span></td></tr>
+<tr><td class="num">18</td><td>STU016</td><td>배준서</td><td>4반</td><td class="num">59.2점</td><td class="num">291점</td><td class="num">9회</td><td>한국사</td><td><span class="grade D">D</span></td></tr>
+<tr><td class="num">19</td><td>STU002</td><td>이서연</td><td>2반</td><td class="num">56.7점</td><td class="num">284점</td><td class="num">6회</td><td>일반상식</td><td><span class="grade D">D</span></td></tr>
+<tr><td class="num">20</td><td>STU014</td><td>서민재</td><td>2반</td><td class="num">55.6점</td><td class="num">273점</td><td class="num">8회</td><td>지리</td><td><span class="grade D">D</span></td></tr>
+</tbody></table>
+
+  <footer>평균 점수는 정답률을 100점 만점으로 환산한 값입니다. 게임 점수는 앱 점수(600점 만점, 빠른 정답 보너스 포함)의 평균입니다.
+  만든 명령: node scripts/teacher.mjs report --grading relative --cut A:20,B:40,C:70</footer>
+</main>
+</body>
+</html>

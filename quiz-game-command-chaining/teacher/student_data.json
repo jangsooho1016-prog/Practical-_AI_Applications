@@ -1,0 +1,2247 @@
+{
+  "note": "실습용 가상 데이터입니다. 실제 학생 기록이 아닙니다. records는 앱의 GameRecord와 같은 모양입니다.",
+  "generatedAt": "2026-12-09T16:20:18.173Z",
+  "seed": 20260831,
+  "students": [
+    {
+      "id": "STU001",
+      "name": "김민준",
+      "class": "1반",
+      "records": [
+        {
+          "id": "001-1",
+          "nickname": "김민준",
+          "score": 398,
+          "correctCount": 31,
+          "categoryCorrect": {
+            "한국사": 10,
+            "과학": 5,
+            "지리": 7,
+            "일반상식": 9
+          },
+          "durationSec": 278,
+          "createdAt": "2026-11-24T20:41:54.697Z"
+        },
+        {
+          "id": "001-2",
+          "nickname": "김민준",
+          "score": 440,
+          "correctCount": 35,
+          "categoryCorrect": {
+            "한국사": 10,
+            "과학": 9,
+            "지리": 8,
+            "일반상식": 8
+          },
+          "durationSec": 411,
+          "createdAt": "2026-11-26T21:00:20.878Z"
+        },
+        {
+          "id": "001-3",
+          "nickname": "김민준",
+          "score": 361,
+          "correctCount": 28,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 8,
+            "지리": 5,
+            "일반상식": 8
+          },
+          "durationSec": 482,
+          "createdAt": "2026-11-29T07:39:13.691Z"
+        },
+        {
+          "id": "001-4",
+          "nickname": "김민준",
+          "score": 387,
+          "correctCount": 30,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 8,
+            "지리": 6,
+            "일반상식": 7
+          },
+          "durationSec": 521,
+          "createdAt": "2026-12-01T11:35:58.564Z"
+        },
+        {
+          "id": "001-5",
+          "nickname": "김민준",
+          "score": 305,
+          "correctCount": 25,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 5,
+            "지리": 6,
+            "일반상식": 6
+          },
+          "durationSec": 279,
+          "createdAt": "2026-12-02T22:19:23.560Z"
+        },
+        {
+          "id": "001-6",
+          "nickname": "김민준",
+          "score": 389,
+          "correctCount": 31,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 7,
+            "지리": 9,
+            "일반상식": 6
+          },
+          "durationSec": 287,
+          "createdAt": "2026-12-05T05:26:31.877Z"
+        },
+        {
+          "id": "001-7",
+          "nickname": "김민준",
+          "score": 337,
+          "correctCount": 26,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 4,
+            "지리": 7,
+            "일반상식": 7
+          },
+          "durationSec": 430,
+          "createdAt": "2026-12-07T05:12:42.799Z"
+        }
+      ]
+    },
+    {
+      "id": "STU002",
+      "name": "이서연",
+      "class": "2반",
+      "records": [
+        {
+          "id": "002-1",
+          "nickname": "이서연",
+          "score": 263,
+          "correctCount": 20,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 7,
+            "지리": 5,
+            "일반상식": 3
+          },
+          "durationSec": 317,
+          "createdAt": "2026-11-27T10:03:07.932Z"
+        },
+        {
+          "id": "002-2",
+          "nickname": "이서연",
+          "score": 318,
+          "correctCount": 25,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 8,
+            "지리": 6,
+            "일반상식": 5
+          },
+          "durationSec": 297,
+          "createdAt": "2026-11-28T22:43:02.317Z"
+        },
+        {
+          "id": "002-3",
+          "nickname": "이서연",
+          "score": 293,
+          "correctCount": 23,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 8,
+            "지리": 3,
+            "일반상식": 6
+          },
+          "durationSec": 301,
+          "createdAt": "2026-11-30T16:58:51.297Z"
+        },
+        {
+          "id": "002-4",
+          "nickname": "이서연",
+          "score": 290,
+          "correctCount": 23,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 6,
+            "지리": 4,
+            "일반상식": 6
+          },
+          "durationSec": 537,
+          "createdAt": "2026-12-02T17:20:23.857Z"
+        },
+        {
+          "id": "002-5",
+          "nickname": "이서연",
+          "score": 300,
+          "correctCount": 25,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 7,
+            "지리": 6,
+            "일반상식": 5
+          },
+          "durationSec": 301,
+          "createdAt": "2026-12-05T02:18:08.512Z"
+        },
+        {
+          "id": "002-6",
+          "nickname": "이서연",
+          "score": 242,
+          "correctCount": 20,
+          "categoryCorrect": {
+            "한국사": 4,
+            "과학": 6,
+            "지리": 6,
+            "일반상식": 4
+          },
+          "durationSec": 224,
+          "createdAt": "2026-12-06T23:32:16.200Z"
+        }
+      ]
+    },
+    {
+      "id": "STU003",
+      "name": "박지호",
+      "class": "3반",
+      "records": [
+        {
+          "id": "003-1",
+          "nickname": "박지호",
+          "score": 325,
+          "correctCount": 26,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 3,
+            "지리": 10,
+            "일반상식": 4
+          },
+          "durationSec": 389,
+          "createdAt": "2026-11-29T09:32:28.438Z"
+        },
+        {
+          "id": "003-2",
+          "nickname": "박지호",
+          "score": 419,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 9,
+            "지리": 9,
+            "일반상식": 8
+          },
+          "durationSec": 303,
+          "createdAt": "2026-11-30T18:22:40.007Z"
+        },
+        {
+          "id": "003-3",
+          "nickname": "박지호",
+          "score": 350,
+          "correctCount": 28,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 5,
+            "지리": 8,
+            "일반상식": 8
+          },
+          "durationSec": 240,
+          "createdAt": "2026-12-03T06:39:02.463Z"
+        },
+        {
+          "id": "003-4",
+          "nickname": "박지호",
+          "score": 402,
+          "correctCount": 31,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 8,
+            "지리": 7,
+            "일반상식": 10
+          },
+          "durationSec": 442,
+          "createdAt": "2026-12-05T15:02:21.913Z"
+        },
+        {
+          "id": "003-5",
+          "nickname": "박지호",
+          "score": 409,
+          "correctCount": 31,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 8,
+            "지리": 7,
+            "일반상식": 7
+          },
+          "durationSec": 492,
+          "createdAt": "2026-12-07T11:33:52.464Z"
+        }
+      ]
+    },
+    {
+      "id": "STU004",
+      "name": "정수민",
+      "class": "4반",
+      "records": [
+        {
+          "id": "004-1",
+          "nickname": "정수민",
+          "score": 434,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 9,
+            "지리": 10,
+            "일반상식": 8
+          },
+          "durationSec": 533,
+          "createdAt": "2026-11-21T09:20:04.199Z"
+        },
+        {
+          "id": "004-2",
+          "nickname": "정수민",
+          "score": 473,
+          "correctCount": 37,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 10,
+            "지리": 9,
+            "일반상식": 9
+          },
+          "durationSec": 311,
+          "createdAt": "2026-11-22T17:04:36.291Z"
+        },
+        {
+          "id": "004-3",
+          "nickname": "정수민",
+          "score": 441,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 8,
+            "지리": 8,
+            "일반상식": 9
+          },
+          "durationSec": 313,
+          "createdAt": "2026-11-25T08:30:34.298Z"
+        },
+        {
+          "id": "004-4",
+          "nickname": "정수민",
+          "score": 393,
+          "correctCount": 32,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 9,
+            "지리": 7,
+            "일반상식": 8
+          },
+          "durationSec": 269,
+          "createdAt": "2026-11-27T05:02:30.738Z"
+        },
+        {
+          "id": "004-5",
+          "nickname": "정수민",
+          "score": 461,
+          "correctCount": 37,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 10,
+            "지리": 8,
+            "일반상식": 10
+          },
+          "durationSec": 506,
+          "createdAt": "2026-11-29T11:47:01.886Z"
+        },
+        {
+          "id": "004-6",
+          "nickname": "정수민",
+          "score": 435,
+          "correctCount": 35,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 9,
+            "지리": 8,
+            "일반상식": 9
+          },
+          "durationSec": 386,
+          "createdAt": "2026-12-01T01:38:07.907Z"
+        },
+        {
+          "id": "004-7",
+          "nickname": "정수민",
+          "score": 463,
+          "correctCount": 35,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 10,
+            "지리": 8,
+            "일반상식": 9
+          },
+          "durationSec": 328,
+          "createdAt": "2026-12-03T09:14:16.763Z"
+        },
+        {
+          "id": "004-8",
+          "nickname": "정수민",
+          "score": 419,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 9,
+            "지리": 8,
+            "일반상식": 9
+          },
+          "durationSec": 521,
+          "createdAt": "2026-12-05T01:46:50.625Z"
+        },
+        {
+          "id": "004-9",
+          "nickname": "정수민",
+          "score": 435,
+          "correctCount": 35,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 10,
+            "지리": 7,
+            "일반상식": 9
+          },
+          "durationSec": 408,
+          "createdAt": "2026-12-07T06:04:48.790Z"
+        }
+      ]
+    },
+    {
+      "id": "STU005",
+      "name": "강현우",
+      "class": "1반",
+      "records": [
+        {
+          "id": "005-1",
+          "nickname": "강현우",
+          "score": 448,
+          "correctCount": 35,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 9,
+            "지리": 8,
+            "일반상식": 9
+          },
+          "durationSec": 224,
+          "createdAt": "2026-11-21T11:08:36.923Z"
+        },
+        {
+          "id": "005-2",
+          "nickname": "강현우",
+          "score": 381,
+          "correctCount": 30,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 6,
+            "지리": 9,
+            "일반상식": 7
+          },
+          "durationSec": 394,
+          "createdAt": "2026-11-23T15:55:55.078Z"
+        },
+        {
+          "id": "005-3",
+          "nickname": "강현우",
+          "score": 409,
+          "correctCount": 33,
+          "categoryCorrect": {
+            "한국사": 10,
+            "과학": 7,
+            "지리": 9,
+            "일반상식": 7
+          },
+          "durationSec": 457,
+          "createdAt": "2026-11-25T04:18:50.953Z"
+        },
+        {
+          "id": "005-4",
+          "nickname": "강현우",
+          "score": 436,
+          "correctCount": 36,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 9,
+            "지리": 9,
+            "일반상식": 10
+          },
+          "durationSec": 519,
+          "createdAt": "2026-11-27T03:33:21.899Z"
+        },
+        {
+          "id": "005-5",
+          "nickname": "강현우",
+          "score": 414,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 9,
+            "지리": 8,
+            "일반상식": 8
+          },
+          "durationSec": 475,
+          "createdAt": "2026-11-29T05:43:45.513Z"
+        },
+        {
+          "id": "005-6",
+          "nickname": "강현우",
+          "score": 459,
+          "correctCount": 38,
+          "categoryCorrect": {
+            "한국사": 10,
+            "과학": 9,
+            "지리": 9,
+            "일반상식": 10
+          },
+          "durationSec": 227,
+          "createdAt": "2026-12-01T06:45:22.970Z"
+        },
+        {
+          "id": "005-7",
+          "nickname": "강현우",
+          "score": 420,
+          "correctCount": 33,
+          "categoryCorrect": {
+            "한국사": 10,
+            "과학": 4,
+            "지리": 9,
+            "일반상식": 10
+          },
+          "durationSec": 397,
+          "createdAt": "2026-12-03T15:40:48.129Z"
+        },
+        {
+          "id": "005-8",
+          "nickname": "강현우",
+          "score": 423,
+          "correctCount": 33,
+          "categoryCorrect": {
+            "한국사": 10,
+            "과학": 7,
+            "지리": 7,
+            "일반상식": 9
+          },
+          "durationSec": 477,
+          "createdAt": "2026-12-05T15:54:26.665Z"
+        },
+        {
+          "id": "005-9",
+          "nickname": "강현우",
+          "score": 457,
+          "correctCount": 37,
+          "categoryCorrect": {
+            "한국사": 10,
+            "과학": 10,
+            "지리": 9,
+            "일반상식": 8
+          },
+          "durationSec": 530,
+          "createdAt": "2026-12-06T21:52:05.312Z"
+        }
+      ]
+    },
+    {
+      "id": "STU006",
+      "name": "조은서",
+      "class": "2반",
+      "records": [
+        {
+          "id": "006-1",
+          "nickname": "조은서",
+          "score": 335,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 7,
+            "지리": 7,
+            "일반상식": 8
+          },
+          "durationSec": 359,
+          "createdAt": "2026-11-29T07:50:35.281Z"
+        },
+        {
+          "id": "006-2",
+          "nickname": "조은서",
+          "score": 423,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 10,
+            "지리": 10,
+            "일반상식": 7
+          },
+          "durationSec": 358,
+          "createdAt": "2026-12-01T02:47:15.307Z"
+        },
+        {
+          "id": "006-3",
+          "nickname": "조은서",
+          "score": 338,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 9,
+            "지리": 8,
+            "일반상식": 5
+          },
+          "durationSec": 367,
+          "createdAt": "2026-12-02T16:54:45.229Z"
+        },
+        {
+          "id": "006-4",
+          "nickname": "조은서",
+          "score": 409,
+          "correctCount": 32,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 9,
+            "지리": 10,
+            "일반상식": 6
+          },
+          "durationSec": 426,
+          "createdAt": "2026-12-05T07:30:35.520Z"
+        },
+        {
+          "id": "006-5",
+          "nickname": "조은서",
+          "score": 358,
+          "correctCount": 30,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 10,
+            "지리": 10,
+            "일반상식": 3
+          },
+          "durationSec": 525,
+          "createdAt": "2026-12-07T14:52:34.931Z"
+        }
+      ]
+    },
+    {
+      "id": "STU007",
+      "name": "윤도현",
+      "class": "3반",
+      "records": [
+        {
+          "id": "007-1",
+          "nickname": "윤도현",
+          "score": 319,
+          "correctCount": 26,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 7,
+            "지리": 8,
+            "일반상식": 5
+          },
+          "durationSec": 373,
+          "createdAt": "2026-11-23T08:15:58.845Z"
+        },
+        {
+          "id": "007-2",
+          "nickname": "윤도현",
+          "score": 298,
+          "correctCount": 24,
+          "categoryCorrect": {
+            "한국사": 4,
+            "과학": 7,
+            "지리": 6,
+            "일반상식": 7
+          },
+          "durationSec": 490,
+          "createdAt": "2026-11-24T16:31:39.726Z"
+        },
+        {
+          "id": "007-3",
+          "nickname": "윤도현",
+          "score": 298,
+          "correctCount": 24,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 6,
+            "지리": 5,
+            "일반상식": 7
+          },
+          "durationSec": 232,
+          "createdAt": "2026-11-26T21:37:21.090Z"
+        },
+        {
+          "id": "007-4",
+          "nickname": "윤도현",
+          "score": 363,
+          "correctCount": 29,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 9,
+            "지리": 10,
+            "일반상식": 5
+          },
+          "durationSec": 345,
+          "createdAt": "2026-11-29T00:31:07.598Z"
+        },
+        {
+          "id": "007-5",
+          "nickname": "윤도현",
+          "score": 281,
+          "correctCount": 23,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 5,
+            "지리": 7,
+            "일반상식": 6
+          },
+          "durationSec": 385,
+          "createdAt": "2026-12-01T10:43:14.027Z"
+        },
+        {
+          "id": "007-6",
+          "nickname": "윤도현",
+          "score": 268,
+          "correctCount": 21,
+          "categoryCorrect": {
+            "한국사": 3,
+            "과학": 6,
+            "지리": 6,
+            "일반상식": 6
+          },
+          "durationSec": 477,
+          "createdAt": "2026-12-02T17:24:17.595Z"
+        },
+        {
+          "id": "007-7",
+          "nickname": "윤도현",
+          "score": 331,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 6,
+            "지리": 8,
+            "일반상식": 6
+          },
+          "durationSec": 358,
+          "createdAt": "2026-12-05T03:19:14.790Z"
+        },
+        {
+          "id": "007-8",
+          "nickname": "윤도현",
+          "score": 303,
+          "correctCount": 24,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 6,
+            "지리": 7,
+            "일반상식": 6
+          },
+          "durationSec": 331,
+          "createdAt": "2026-12-06T16:34:51.063Z"
+        }
+      ]
+    },
+    {
+      "id": "STU008",
+      "name": "임하윤",
+      "class": "4반",
+      "records": [
+        {
+          "id": "008-1",
+          "nickname": "임하윤",
+          "score": 307,
+          "correctCount": 25,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 7,
+            "지리": 5,
+            "일반상식": 6
+          },
+          "durationSec": 341,
+          "createdAt": "2026-11-22T21:10:07.775Z"
+        },
+        {
+          "id": "008-2",
+          "nickname": "임하윤",
+          "score": 387,
+          "correctCount": 31,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 8,
+            "지리": 7,
+            "일반상식": 9
+          },
+          "durationSec": 299,
+          "createdAt": "2026-11-25T01:54:27.644Z"
+        },
+        {
+          "id": "008-3",
+          "nickname": "임하윤",
+          "score": 425,
+          "correctCount": 33,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 7,
+            "지리": 9,
+            "일반상식": 9
+          },
+          "durationSec": 403,
+          "createdAt": "2026-11-26T16:48:26.182Z"
+        },
+        {
+          "id": "008-4",
+          "nickname": "임하윤",
+          "score": 388,
+          "correctCount": 30,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 9,
+            "지리": 7,
+            "일반상식": 9
+          },
+          "durationSec": 372,
+          "createdAt": "2026-11-29T13:53:28.699Z"
+        },
+        {
+          "id": "008-5",
+          "nickname": "임하윤",
+          "score": 374,
+          "correctCount": 29,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 6,
+            "지리": 6,
+            "일반상식": 8
+          },
+          "durationSec": 486,
+          "createdAt": "2026-12-01T09:22:55.926Z"
+        },
+        {
+          "id": "008-6",
+          "nickname": "임하윤",
+          "score": 333,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 4,
+            "과학": 8,
+            "지리": 6,
+            "일반상식": 9
+          },
+          "durationSec": 348,
+          "createdAt": "2026-12-02T22:49:04.001Z"
+        },
+        {
+          "id": "008-7",
+          "nickname": "임하윤",
+          "score": 334,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 8,
+            "지리": 6,
+            "일반상식": 8
+          },
+          "durationSec": 442,
+          "createdAt": "2026-12-05T02:52:17.802Z"
+        },
+        {
+          "id": "008-8",
+          "nickname": "임하윤",
+          "score": 319,
+          "correctCount": 25,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 9,
+            "지리": 4,
+            "일반상식": 5
+          },
+          "durationSec": 265,
+          "createdAt": "2026-12-07T08:09:12.043Z"
+        }
+      ]
+    },
+    {
+      "id": "STU009",
+      "name": "장서준",
+      "class": "1반",
+      "records": [
+        {
+          "id": "009-1",
+          "nickname": "장서준",
+          "score": 266,
+          "correctCount": 21,
+          "categoryCorrect": {
+            "한국사": 4,
+            "과학": 5,
+            "지리": 6,
+            "일반상식": 6
+          },
+          "durationSec": 501,
+          "createdAt": "2026-11-21T05:03:26.472Z"
+        },
+        {
+          "id": "009-2",
+          "nickname": "장서준",
+          "score": 255,
+          "correctCount": 21,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 5,
+            "지리": 3,
+            "일반상식": 6
+          },
+          "durationSec": 298,
+          "createdAt": "2026-11-22T21:03:23.150Z"
+        },
+        {
+          "id": "009-3",
+          "nickname": "장서준",
+          "score": 206,
+          "correctCount": 17,
+          "categoryCorrect": {
+            "한국사": 4,
+            "과학": 5,
+            "지리": 3,
+            "일반상식": 5
+          },
+          "durationSec": 314,
+          "createdAt": "2026-11-25T04:56:21.827Z"
+        },
+        {
+          "id": "009-4",
+          "nickname": "장서준",
+          "score": 395,
+          "correctCount": 32,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 10,
+            "지리": 8,
+            "일반상식": 6
+          },
+          "durationSec": 524,
+          "createdAt": "2026-11-27T14:43:31.078Z"
+        },
+        {
+          "id": "009-5",
+          "nickname": "장서준",
+          "score": 268,
+          "correctCount": 21,
+          "categoryCorrect": {
+            "한국사": 3,
+            "과학": 7,
+            "지리": 5,
+            "일반상식": 6
+          },
+          "durationSec": 447,
+          "createdAt": "2026-11-29T03:05:06.049Z"
+        },
+        {
+          "id": "009-6",
+          "nickname": "장서준",
+          "score": 336,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 6,
+            "지리": 5,
+            "일반상식": 9
+          },
+          "durationSec": 254,
+          "createdAt": "2026-11-30T17:34:34.485Z"
+        },
+        {
+          "id": "009-7",
+          "nickname": "장서준",
+          "score": 329,
+          "correctCount": 26,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 4,
+            "지리": 7,
+            "일반상식": 8
+          },
+          "durationSec": 484,
+          "createdAt": "2026-12-03T09:31:57.384Z"
+        },
+        {
+          "id": "009-8",
+          "nickname": "장서준",
+          "score": 329,
+          "correctCount": 26,
+          "categoryCorrect": {
+            "한국사": 4,
+            "과학": 10,
+            "지리": 4,
+            "일반상식": 8
+          },
+          "durationSec": 431,
+          "createdAt": "2026-12-05T05:32:22.682Z"
+        },
+        {
+          "id": "009-9",
+          "nickname": "장서준",
+          "score": 354,
+          "correctCount": 28,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 8,
+            "지리": 4,
+            "일반상식": 8
+          },
+          "durationSec": 489,
+          "createdAt": "2026-12-07T07:14:30.580Z"
+        }
+      ]
+    },
+    {
+      "id": "STU010",
+      "name": "최예진",
+      "class": "2반",
+      "records": [
+        {
+          "id": "010-1",
+          "nickname": "최예진",
+          "score": 354,
+          "correctCount": 28,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 9,
+            "지리": 8,
+            "일반상식": 5
+          },
+          "durationSec": 373,
+          "createdAt": "2026-11-24T16:39:42.345Z"
+        },
+        {
+          "id": "010-2",
+          "nickname": "최예진",
+          "score": 421,
+          "correctCount": 33,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 9,
+            "지리": 10,
+            "일반상식": 9
+          },
+          "durationSec": 397,
+          "createdAt": "2026-11-27T12:06:33.306Z"
+        },
+        {
+          "id": "010-3",
+          "nickname": "최예진",
+          "score": 406,
+          "correctCount": 32,
+          "categoryCorrect": {
+            "한국사": 10,
+            "과학": 7,
+            "지리": 7,
+            "일반상식": 8
+          },
+          "durationSec": 447,
+          "createdAt": "2026-11-29T00:04:49.127Z"
+        },
+        {
+          "id": "010-4",
+          "nickname": "최예진",
+          "score": 409,
+          "correctCount": 31,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 8,
+            "지리": 8,
+            "일반상식": 9
+          },
+          "durationSec": 228,
+          "createdAt": "2026-12-01T03:37:36.548Z"
+        },
+        {
+          "id": "010-5",
+          "nickname": "최예진",
+          "score": 457,
+          "correctCount": 36,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 8,
+            "지리": 10,
+            "일반상식": 9
+          },
+          "durationSec": 532,
+          "createdAt": "2026-12-03T15:49:16.395Z"
+        },
+        {
+          "id": "010-6",
+          "nickname": "최예진",
+          "score": 427,
+          "correctCount": 33,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 9,
+            "지리": 9,
+            "일반상식": 7
+          },
+          "durationSec": 518,
+          "createdAt": "2026-12-04T23:36:37.392Z"
+        },
+        {
+          "id": "010-7",
+          "nickname": "최예진",
+          "score": 371,
+          "correctCount": 31,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 9,
+            "지리": 7,
+            "일반상식": 9
+          },
+          "durationSec": 241,
+          "createdAt": "2026-12-07T11:13:04.833Z"
+        }
+      ]
+    },
+    {
+      "id": "STU011",
+      "name": "권지우",
+      "class": "3반",
+      "records": [
+        {
+          "id": "011-1",
+          "nickname": "권지우",
+          "score": 432,
+          "correctCount": 35,
+          "categoryCorrect": {
+            "한국사": 10,
+            "과학": 6,
+            "지리": 9,
+            "일반상식": 10
+          },
+          "durationSec": 368,
+          "createdAt": "2026-11-21T08:12:27.055Z"
+        },
+        {
+          "id": "011-2",
+          "nickname": "권지우",
+          "score": 439,
+          "correctCount": 35,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 9,
+            "지리": 9,
+            "일반상식": 10
+          },
+          "durationSec": 416,
+          "createdAt": "2026-11-22T19:57:57.259Z"
+        },
+        {
+          "id": "011-3",
+          "nickname": "권지우",
+          "score": 326,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 6,
+            "지리": 8,
+            "일반상식": 7
+          },
+          "durationSec": 526,
+          "createdAt": "2026-11-25T12:31:51.426Z"
+        },
+        {
+          "id": "011-4",
+          "nickname": "권지우",
+          "score": 436,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 9,
+            "지리": 8,
+            "일반상식": 8
+          },
+          "durationSec": 404,
+          "createdAt": "2026-11-26T18:13:09.988Z"
+        },
+        {
+          "id": "011-5",
+          "nickname": "권지우",
+          "score": 448,
+          "correctCount": 36,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 10,
+            "지리": 10,
+            "일반상식": 8
+          },
+          "durationSec": 262,
+          "createdAt": "2026-11-29T14:05:22.231Z"
+        },
+        {
+          "id": "011-6",
+          "nickname": "권지우",
+          "score": 408,
+          "correctCount": 33,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 9,
+            "지리": 10,
+            "일반상식": 8
+          },
+          "durationSec": 326,
+          "createdAt": "2026-11-30T23:41:58.506Z"
+        },
+        {
+          "id": "011-7",
+          "nickname": "권지우",
+          "score": 414,
+          "correctCount": 35,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 8,
+            "지리": 9,
+            "일반상식": 10
+          },
+          "durationSec": 408,
+          "createdAt": "2026-12-03T13:38:51.988Z"
+        },
+        {
+          "id": "011-8",
+          "nickname": "권지우",
+          "score": 429,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 8,
+            "지리": 8,
+            "일반상식": 9
+          },
+          "durationSec": 230,
+          "createdAt": "2026-12-05T06:17:49.382Z"
+        },
+        {
+          "id": "011-9",
+          "nickname": "권지우",
+          "score": 467,
+          "correctCount": 36,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 9,
+            "지리": 10,
+            "일반상식": 8
+          },
+          "durationSec": 426,
+          "createdAt": "2026-12-07T12:59:58.023Z"
+        }
+      ]
+    },
+    {
+      "id": "STU012",
+      "name": "한승민",
+      "class": "4반",
+      "records": [
+        {
+          "id": "012-1",
+          "nickname": "한승민",
+          "score": 412,
+          "correctCount": 32,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 8,
+            "지리": 10,
+            "일반상식": 7
+          },
+          "durationSec": 278,
+          "createdAt": "2026-11-28T16:27:55.546Z"
+        },
+        {
+          "id": "012-2",
+          "nickname": "한승민",
+          "score": 378,
+          "correctCount": 30,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 7,
+            "지리": 8,
+            "일반상식": 8
+          },
+          "durationSec": 329,
+          "createdAt": "2026-11-30T20:00:55.397Z"
+        },
+        {
+          "id": "012-3",
+          "nickname": "한승민",
+          "score": 354,
+          "correctCount": 30,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 5,
+            "지리": 10,
+            "일반상식": 8
+          },
+          "durationSec": 300,
+          "createdAt": "2026-12-02T19:14:34.186Z"
+        },
+        {
+          "id": "012-4",
+          "nickname": "한승민",
+          "score": 309,
+          "correctCount": 25,
+          "categoryCorrect": {
+            "한국사": 4,
+            "과학": 5,
+            "지리": 9,
+            "일반상식": 7
+          },
+          "durationSec": 311,
+          "createdAt": "2026-12-05T08:27:04.949Z"
+        },
+        {
+          "id": "012-5",
+          "nickname": "한승민",
+          "score": 350,
+          "correctCount": 28,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 4,
+            "지리": 8,
+            "일반상식": 8
+          },
+          "durationSec": 315,
+          "createdAt": "2026-12-07T00:40:42.919Z"
+        }
+      ]
+    },
+    {
+      "id": "STU013",
+      "name": "오유진",
+      "class": "1반",
+      "records": [
+        {
+          "id": "013-1",
+          "nickname": "오유진",
+          "score": 278,
+          "correctCount": 22,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 1,
+            "지리": 7,
+            "일반상식": 6
+          },
+          "durationSec": 470,
+          "createdAt": "2026-11-25T15:22:35.118Z"
+        },
+        {
+          "id": "013-2",
+          "nickname": "오유진",
+          "score": 357,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 5,
+            "지리": 6,
+            "일반상식": 7
+          },
+          "durationSec": 269,
+          "createdAt": "2026-11-27T08:10:35.892Z"
+        },
+        {
+          "id": "013-3",
+          "nickname": "오유진",
+          "score": 353,
+          "correctCount": 29,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 4,
+            "지리": 8,
+            "일반상식": 8
+          },
+          "durationSec": 360,
+          "createdAt": "2026-11-28T17:50:16.718Z"
+        },
+        {
+          "id": "013-4",
+          "nickname": "오유진",
+          "score": 322,
+          "correctCount": 26,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 6,
+            "지리": 6,
+            "일반상식": 5
+          },
+          "durationSec": 418,
+          "createdAt": "2026-12-01T14:31:50.895Z"
+        },
+        {
+          "id": "013-5",
+          "nickname": "오유진",
+          "score": 343,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 5,
+            "지리": 7,
+            "일반상식": 8
+          },
+          "durationSec": 466,
+          "createdAt": "2026-12-03T12:25:07.849Z"
+        },
+        {
+          "id": "013-6",
+          "nickname": "오유진",
+          "score": 405,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 8,
+            "지리": 9,
+            "일반상식": 8
+          },
+          "durationSec": 361,
+          "createdAt": "2026-12-05T01:30:17.581Z"
+        },
+        {
+          "id": "013-7",
+          "nickname": "오유진",
+          "score": 391,
+          "correctCount": 31,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 9,
+            "지리": 5,
+            "일반상식": 8
+          },
+          "durationSec": 234,
+          "createdAt": "2026-12-07T11:50:32.402Z"
+        }
+      ]
+    },
+    {
+      "id": "STU014",
+      "name": "서민재",
+      "class": "2반",
+      "records": [
+        {
+          "id": "014-1",
+          "nickname": "서민재",
+          "score": 316,
+          "correctCount": 25,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 7,
+            "지리": 4,
+            "일반상식": 6
+          },
+          "durationSec": 359,
+          "createdAt": "2026-11-23T02:00:50.879Z"
+        },
+        {
+          "id": "014-2",
+          "nickname": "서민재",
+          "score": 237,
+          "correctCount": 19,
+          "categoryCorrect": {
+            "한국사": 2,
+            "과학": 8,
+            "지리": 4,
+            "일반상식": 5
+          },
+          "durationSec": 446,
+          "createdAt": "2026-11-25T05:15:11.816Z"
+        },
+        {
+          "id": "014-3",
+          "nickname": "서민재",
+          "score": 265,
+          "correctCount": 21,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 5,
+            "지리": 5,
+            "일반상식": 5
+          },
+          "durationSec": 295,
+          "createdAt": "2026-11-26T19:20:16.584Z"
+        },
+        {
+          "id": "014-4",
+          "nickname": "서민재",
+          "score": 262,
+          "correctCount": 22,
+          "categoryCorrect": {
+            "한국사": 3,
+            "과학": 8,
+            "지리": 3,
+            "일반상식": 8
+          },
+          "durationSec": 519,
+          "createdAt": "2026-11-28T22:39:41.355Z"
+        },
+        {
+          "id": "014-5",
+          "nickname": "서민재",
+          "score": 304,
+          "correctCount": 24,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 8,
+            "지리": 5,
+            "일반상식": 6
+          },
+          "durationSec": 414,
+          "createdAt": "2026-12-01T09:46:13.447Z"
+        },
+        {
+          "id": "014-6",
+          "nickname": "서민재",
+          "score": 264,
+          "correctCount": 22,
+          "categoryCorrect": {
+            "한국사": 4,
+            "과학": 6,
+            "지리": 5,
+            "일반상식": 7
+          },
+          "durationSec": 397,
+          "createdAt": "2026-12-02T18:45:18.193Z"
+        },
+        {
+          "id": "014-7",
+          "nickname": "서민재",
+          "score": 276,
+          "correctCount": 23,
+          "categoryCorrect": {
+            "한국사": 4,
+            "과학": 8,
+            "지리": 5,
+            "일반상식": 6
+          },
+          "durationSec": 344,
+          "createdAt": "2026-12-04T22:30:09.939Z"
+        },
+        {
+          "id": "014-8",
+          "nickname": "서민재",
+          "score": 262,
+          "correctCount": 22,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 8,
+            "지리": 3,
+            "일반상식": 6
+          },
+          "durationSec": 428,
+          "createdAt": "2026-12-06T21:13:24.679Z"
+        }
+      ]
+    },
+    {
+      "id": "STU015",
+      "name": "신하은",
+      "class": "3반",
+      "records": [
+        {
+          "id": "015-1",
+          "nickname": "신하은",
+          "score": 409,
+          "correctCount": 33,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 9,
+            "지리": 10,
+            "일반상식": 7
+          },
+          "durationSec": 315,
+          "createdAt": "2026-11-20T23:50:33.044Z"
+        },
+        {
+          "id": "015-2",
+          "nickname": "신하은",
+          "score": 344,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 8,
+            "지리": 5,
+            "일반상식": 6
+          },
+          "durationSec": 316,
+          "createdAt": "2026-11-23T08:43:39.814Z"
+        },
+        {
+          "id": "015-3",
+          "nickname": "신하은",
+          "score": 343,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 7,
+            "지리": 6,
+            "일반상식": 6
+          },
+          "durationSec": 320,
+          "createdAt": "2026-11-24T19:19:14.753Z"
+        },
+        {
+          "id": "015-4",
+          "nickname": "신하은",
+          "score": 397,
+          "correctCount": 31,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 7,
+            "지리": 9,
+            "일반상식": 7
+          },
+          "durationSec": 519,
+          "createdAt": "2026-11-27T12:38:24.507Z"
+        },
+        {
+          "id": "015-5",
+          "nickname": "신하은",
+          "score": 307,
+          "correctCount": 25,
+          "categoryCorrect": {
+            "한국사": 3,
+            "과학": 7,
+            "지리": 7,
+            "일반상식": 8
+          },
+          "durationSec": 438,
+          "createdAt": "2026-11-29T03:55:00.257Z"
+        },
+        {
+          "id": "015-6",
+          "nickname": "신하은",
+          "score": 441,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 10,
+            "과학": 9,
+            "지리": 6,
+            "일반상식": 9
+          },
+          "durationSec": 315,
+          "createdAt": "2026-11-30T20:56:59.174Z"
+        },
+        {
+          "id": "015-7",
+          "nickname": "신하은",
+          "score": 373,
+          "correctCount": 29,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 7,
+            "지리": 8,
+            "일반상식": 7
+          },
+          "durationSec": 226,
+          "createdAt": "2026-12-03T14:11:19.138Z"
+        },
+        {
+          "id": "015-8",
+          "nickname": "신하은",
+          "score": 441,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 9,
+            "지리": 7,
+            "일반상식": 9
+          },
+          "durationSec": 502,
+          "createdAt": "2026-12-04T19:14:17.384Z"
+        },
+        {
+          "id": "015-9",
+          "nickname": "신하은",
+          "score": 384,
+          "correctCount": 32,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 9,
+            "지리": 6,
+            "일반상식": 9
+          },
+          "durationSec": 258,
+          "createdAt": "2026-12-07T03:04:40.644Z"
+        }
+      ]
+    },
+    {
+      "id": "STU016",
+      "name": "배준서",
+      "class": "4반",
+      "records": [
+        {
+          "id": "016-1",
+          "nickname": "배준서",
+          "score": 286,
+          "correctCount": 23,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 6,
+            "지리": 6,
+            "일반상식": 5
+          },
+          "durationSec": 454,
+          "createdAt": "2026-11-20T23:29:30.114Z"
+        },
+        {
+          "id": "016-2",
+          "nickname": "배준서",
+          "score": 318,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 4,
+            "과학": 9,
+            "지리": 6,
+            "일반상식": 8
+          },
+          "durationSec": 270,
+          "createdAt": "2026-11-22T20:09:52.529Z"
+        },
+        {
+          "id": "016-3",
+          "nickname": "배준서",
+          "score": 321,
+          "correctCount": 25,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 6,
+            "지리": 5,
+            "일반상식": 9
+          },
+          "durationSec": 489,
+          "createdAt": "2026-11-24T23:28:21.239Z"
+        },
+        {
+          "id": "016-4",
+          "nickname": "배준서",
+          "score": 254,
+          "correctCount": 20,
+          "categoryCorrect": {
+            "한국사": 4,
+            "과학": 1,
+            "지리": 8,
+            "일반상식": 7
+          },
+          "durationSec": 495,
+          "createdAt": "2026-11-26T22:43:46.459Z"
+        },
+        {
+          "id": "016-5",
+          "nickname": "배준서",
+          "score": 297,
+          "correctCount": 24,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 7,
+            "지리": 5,
+            "일반상식": 7
+          },
+          "durationSec": 512,
+          "createdAt": "2026-11-29T10:39:37.884Z"
+        },
+        {
+          "id": "016-6",
+          "nickname": "배준서",
+          "score": 345,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 6,
+            "지리": 6,
+            "일반상식": 8
+          },
+          "durationSec": 501,
+          "createdAt": "2026-11-30T20:19:18.574Z"
+        },
+        {
+          "id": "016-7",
+          "nickname": "배준서",
+          "score": 233,
+          "correctCount": 20,
+          "categoryCorrect": {
+            "한국사": 5,
+            "과학": 3,
+            "지리": 6,
+            "일반상식": 6
+          },
+          "durationSec": 363,
+          "createdAt": "2026-12-02T19:31:30.152Z"
+        },
+        {
+          "id": "016-8",
+          "nickname": "배준서",
+          "score": 290,
+          "correctCount": 24,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 6,
+            "지리": 6,
+            "일반상식": 6
+          },
+          "durationSec": 359,
+          "createdAt": "2026-12-05T00:40:03.218Z"
+        },
+        {
+          "id": "016-9",
+          "nickname": "배준서",
+          "score": 276,
+          "correctCount": 23,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 6,
+            "지리": 5,
+            "일반상식": 6
+          },
+          "durationSec": 253,
+          "createdAt": "2026-12-07T03:25:34.479Z"
+        }
+      ]
+    },
+    {
+      "id": "STU017",
+      "name": "송다은",
+      "class": "1반",
+      "records": [
+        {
+          "id": "017-1",
+          "nickname": "송다은",
+          "score": 405,
+          "correctCount": 33,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 9,
+            "지리": 9,
+            "일반상식": 8
+          },
+          "durationSec": 242,
+          "createdAt": "2026-11-29T09:59:16.634Z"
+        },
+        {
+          "id": "017-2",
+          "nickname": "송다은",
+          "score": 442,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 9,
+            "지리": 8,
+            "일반상식": 8
+          },
+          "durationSec": 392,
+          "createdAt": "2026-12-01T09:49:07.075Z"
+        },
+        {
+          "id": "017-3",
+          "nickname": "송다은",
+          "score": 400,
+          "correctCount": 32,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 10,
+            "지리": 8,
+            "일반상식": 7
+          },
+          "durationSec": 385,
+          "createdAt": "2026-12-03T06:09:05.757Z"
+        },
+        {
+          "id": "017-4",
+          "nickname": "송다은",
+          "score": 431,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 10,
+            "지리": 8,
+            "일반상식": 7
+          },
+          "durationSec": 421,
+          "createdAt": "2026-12-04T21:02:35.217Z"
+        },
+        {
+          "id": "017-5",
+          "nickname": "송다은",
+          "score": 335,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 8,
+            "지리": 6,
+            "일반상식": 4
+          },
+          "durationSec": 484,
+          "createdAt": "2026-12-07T00:02:46.515Z"
+        }
+      ]
+    },
+    {
+      "id": "STU018",
+      "name": "양현서",
+      "class": "2반",
+      "records": [
+        {
+          "id": "018-1",
+          "nickname": "양현서",
+          "score": 364,
+          "correctCount": 29,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 8,
+            "지리": 6,
+            "일반상식": 7
+          },
+          "durationSec": 483,
+          "createdAt": "2026-11-18T21:51:26.735Z"
+        },
+        {
+          "id": "018-2",
+          "nickname": "양현서",
+          "score": 353,
+          "correctCount": 29,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 7,
+            "지리": 6,
+            "일반상식": 8
+          },
+          "durationSec": 266,
+          "createdAt": "2026-11-20T18:24:56.776Z"
+        },
+        {
+          "id": "018-3",
+          "nickname": "양현서",
+          "score": 351,
+          "correctCount": 28,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 9,
+            "지리": 7,
+            "일반상식": 6
+          },
+          "durationSec": 369,
+          "createdAt": "2026-11-22T20:21:26.158Z"
+        },
+        {
+          "id": "018-4",
+          "nickname": "양현서",
+          "score": 372,
+          "correctCount": 30,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 7,
+            "지리": 8,
+            "일반상식": 8
+          },
+          "durationSec": 247,
+          "createdAt": "2026-11-25T14:40:26.205Z"
+        },
+        {
+          "id": "018-5",
+          "nickname": "양현서",
+          "score": 358,
+          "correctCount": 29,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 7,
+            "지리": 6,
+            "일반상식": 8
+          },
+          "durationSec": 241,
+          "createdAt": "2026-11-27T05:22:31.279Z"
+        },
+        {
+          "id": "018-6",
+          "nickname": "양현서",
+          "score": 359,
+          "correctCount": 28,
+          "categoryCorrect": {
+            "한국사": 10,
+            "과학": 5,
+            "지리": 7,
+            "일반상식": 6
+          },
+          "durationSec": 394,
+          "createdAt": "2026-11-29T13:54:53.853Z"
+        },
+        {
+          "id": "018-7",
+          "nickname": "양현서",
+          "score": 417,
+          "correctCount": 34,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 10,
+            "지리": 7,
+            "일반상식": 9
+          },
+          "durationSec": 512,
+          "createdAt": "2026-11-30T23:13:31.539Z"
+        },
+        {
+          "id": "018-8",
+          "nickname": "양현서",
+          "score": 369,
+          "correctCount": 29,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 8,
+            "지리": 7,
+            "일반상식": 5
+          },
+          "durationSec": 338,
+          "createdAt": "2026-12-03T00:02:36.330Z"
+        },
+        {
+          "id": "018-9",
+          "nickname": "양현서",
+          "score": 371,
+          "correctCount": 30,
+          "categoryCorrect": {
+            "한국사": 10,
+            "과학": 6,
+            "지리": 8,
+            "일반상식": 6
+          },
+          "durationSec": 500,
+          "createdAt": "2026-12-05T04:58:15.008Z"
+        },
+        {
+          "id": "018-10",
+          "nickname": "양현서",
+          "score": 419,
+          "correctCount": 33,
+          "categoryCorrect": {
+            "한국사": 10,
+            "과학": 8,
+            "지리": 7,
+            "일반상식": 8
+          },
+          "durationSec": 427,
+          "createdAt": "2026-12-07T13:23:26.812Z"
+        }
+      ]
+    },
+    {
+      "id": "STU019",
+      "name": "홍지민",
+      "class": "3반",
+      "records": [
+        {
+          "id": "019-1",
+          "nickname": "홍지민",
+          "score": 341,
+          "correctCount": 28,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 7,
+            "지리": 8,
+            "일반상식": 6
+          },
+          "durationSec": 294,
+          "createdAt": "2026-11-19T13:04:05.628Z"
+        },
+        {
+          "id": "019-2",
+          "nickname": "홍지민",
+          "score": 390,
+          "correctCount": 31,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 8,
+            "지리": 10,
+            "일반상식": 6
+          },
+          "durationSec": 408,
+          "createdAt": "2026-11-20T20:21:21.999Z"
+        },
+        {
+          "id": "019-3",
+          "nickname": "홍지민",
+          "score": 399,
+          "correctCount": 32,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 7,
+            "지리": 9,
+            "일반상식": 8
+          },
+          "durationSec": 267,
+          "createdAt": "2026-11-23T05:11:44.281Z"
+        },
+        {
+          "id": "019-4",
+          "nickname": "홍지민",
+          "score": 398,
+          "correctCount": 31,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 8,
+            "지리": 8,
+            "일반상식": 8
+          },
+          "durationSec": 483,
+          "createdAt": "2026-11-25T13:46:18.769Z"
+        },
+        {
+          "id": "019-5",
+          "nickname": "홍지민",
+          "score": 363,
+          "correctCount": 29,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 6,
+            "지리": 7,
+            "일반상식": 9
+          },
+          "durationSec": 285,
+          "createdAt": "2026-11-27T08:23:02.356Z"
+        },
+        {
+          "id": "019-6",
+          "nickname": "홍지민",
+          "score": 386,
+          "correctCount": 31,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 7,
+            "지리": 8,
+            "일반상식": 8
+          },
+          "durationSec": 368,
+          "createdAt": "2026-11-29T13:29:39.536Z"
+        },
+        {
+          "id": "019-7",
+          "nickname": "홍지민",
+          "score": 358,
+          "correctCount": 28,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 5,
+            "지리": 10,
+            "일반상식": 7
+          },
+          "durationSec": 350,
+          "createdAt": "2026-11-30T19:44:50.237Z"
+        },
+        {
+          "id": "019-8",
+          "nickname": "홍지민",
+          "score": 369,
+          "correctCount": 30,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 5,
+            "지리": 10,
+            "일반상식": 7
+          },
+          "durationSec": 400,
+          "createdAt": "2026-12-03T12:02:02.140Z"
+        },
+        {
+          "id": "019-9",
+          "nickname": "홍지민",
+          "score": 347,
+          "correctCount": 28,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 5,
+            "지리": 9,
+            "일반상식": 7
+          },
+          "durationSec": 448,
+          "createdAt": "2026-12-04T22:31:50.546Z"
+        },
+        {
+          "id": "019-10",
+          "nickname": "홍지민",
+          "score": 402,
+          "correctCount": 33,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 9,
+            "지리": 8,
+            "일반상식": 8
+          },
+          "durationSec": 282,
+          "createdAt": "2026-12-07T14:23:18.827Z"
+        }
+      ]
+    },
+    {
+      "id": "STU020",
+      "name": "문서영",
+      "class": "4반",
+      "records": [
+        {
+          "id": "020-1",
+          "nickname": "문서영",
+          "score": 367,
+          "correctCount": 29,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 7,
+            "지리": 7,
+            "일반상식": 8
+          },
+          "durationSec": 502,
+          "createdAt": "2026-11-28T18:14:32.932Z"
+        },
+        {
+          "id": "020-2",
+          "nickname": "문서영",
+          "score": 343,
+          "correctCount": 27,
+          "categoryCorrect": {
+            "한국사": 7,
+            "과학": 7,
+            "지리": 6,
+            "일반상식": 7
+          },
+          "durationSec": 518,
+          "createdAt": "2026-11-30T21:01:25.577Z"
+        },
+        {
+          "id": "020-3",
+          "nickname": "문서영",
+          "score": 353,
+          "correctCount": 30,
+          "categoryCorrect": {
+            "한국사": 8,
+            "과학": 10,
+            "지리": 4,
+            "일반상식": 8
+          },
+          "durationSec": 495,
+          "createdAt": "2026-12-03T10:11:32.390Z"
+        },
+        {
+          "id": "020-4",
+          "nickname": "문서영",
+          "score": 371,
+          "correctCount": 31,
+          "categoryCorrect": {
+            "한국사": 9,
+            "과학": 9,
+            "지리": 4,
+            "일반상식": 9
+          },
+          "durationSec": 525,
+          "createdAt": "2026-12-05T10:04:01.991Z"
+        },
+        {
+          "id": "020-5",
+          "nickname": "문서영",
+          "score": 382,
+          "correctCount": 30,
+          "categoryCorrect": {
+            "한국사": 6,
+            "과학": 7,
+            "지리": 7,
+            "일반상식": 10
+          },
+          "durationSec": 268,
+          "createdAt": "2026-12-06T16:32:15.702Z"
+        }
+      ]
+    }
+  ]
+}
