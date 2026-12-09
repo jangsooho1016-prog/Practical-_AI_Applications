@@ -1,0 +1,24 @@
+# Practical AI Applications
+
+실습 및 프로젝트 결과물을 한곳에 모아 관리하는 저장소입니다.  
+각 프로젝트는 `git subtree`로 통합되어 기존 커밋 기록을 보존하면서 폴더 형태로 바로 열람할 수 있습니다.
+
+## 프로젝트 목록
+
+| 폴더 | 프로젝트 | 설명 | 주요 기술 |
+| --- | --- | --- | --- |
+| [handwrite_use_haiku](./handwrite_use_haiku) | 손글씨 숫자 인식 | 캔버스에 마우스로 그린 손글씨 숫자를 머신러닝 모델로 실시간 인식하는 GUI 앱 | Python, Tkinter, scikit-learn, Pillow, NumPy |
+| [quiz-game](./quiz-game) | 상식 퀴즈 게임 | 한국사·과학·지리·일반상식 4개 카테고리 40문제를 푸는 OMR 답안지 스타일 웹 퀴즈 게임 | React 19, TypeScript, Vite, Vitest, Playwright |
+| [todo-lite](./todo-lite) | Todo-Lite | 자연어 한 줄 입력으로 마감일·우선순위·태그를 정리하는 오프라인 우선 Windows 데스크톱 투두 앱 | Rust, Tauri 2, Svelte 5, SQLite |
+
+## 저장소 구조
+
+```text
+Practical-_AI_Applications/
+├── README.md
+├── handwrite_use_haiku/   # 손글씨 숫자 인식 GUI 앱
+├── quiz-game/             # 상식 퀴즈 웹 게임
+└── todo-lite/             # 자연어 입력 Windows 데스크톱 투두 앱
+```
+
+각 프로젝트의 상세 기능과 실행 방법은 해당 폴더 안의 파일 및 `README.md`를 참고하세요.
