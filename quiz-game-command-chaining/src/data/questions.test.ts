@@ -3,7 +3,7 @@ import raw from '../../public/questions.json'
 import { CATEGORIES, QUESTIONS_PER_CATEGORY, TOTAL_QUESTIONS } from '../game/types'
 import { loadQuestions } from './loadQuestions'
 import { parseQuestions } from './questions'
-import { questions } from './testQuestions'
+import { bankQuestions as questions } from './testQuestions'
 
 describe('public/questions.json', () => {
   // 한 판은 카테고리마다 10문제씩 40문제다. 문제 은행은 그보다 커도 되고, 판마다 10문제씩 무작위로 뽑는다.
@@ -52,7 +52,10 @@ describe('parseQuestions', () => {
   })
 
   it('카테고리 문제가 10개보다 적으면 예외를 던진다', () => {
-    expect(() => parseQuestions(raw.slice(1))).toThrow(/한국사/)
+    // 문제 은행이 커져도 성립하도록 한국사만 9문제 남긴다.
+    const korean = raw.filter((q) => q.category === '한국사').slice(0, QUESTIONS_PER_CATEGORY - 1)
+    const others = raw.filter((q) => q.category !== '한국사')
+    expect(() => parseQuestions([...korean, ...others])).toThrow(/한국사/)
   })
 
   it('배열이 아니면 예외를 던진다', () => {
